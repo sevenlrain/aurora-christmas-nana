@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#01030b" />
+  <meta name="theme-color" content="#010309" />
   <title>Merry Christmas · TO NANA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Great+Vibes&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Great+Vibes&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -19,10 +19,10 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #01030b;
-      color: #e8f3ff;
-      font-family: 'Cinzel', Georgia, serif;
+      background: #010309;
+      color: #E8EEF5;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       user-select: none;
       touch-action: none;
     }
@@ -41,50 +41,54 @@
       height: 100%;
     }
 
-    /* Subtle film vignette + gentle bottom scrim for crisp typography contrast */
-    .vignette {
+    /* 0-2s cinematic fade-in from pure black */
+    .black-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      background: #000000;
+      pointer-events: none;
+      opacity: 1;
+      will-change: opacity;
+    }
+
+    /* Subtle lower contrast scrim so text stays crystal legible without hard edges */
+    .bottom-scrim {
       position: fixed;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background:
-        linear-gradient(
-          180deg,
-          transparent 66%,
-          rgba(1, 4, 14, 0.42) 86%,
-          rgba(1, 3, 11, 0.78) 100%
-        ),
-        radial-gradient(
-          ellipse 84% 80% at 50% 45%,
-          transparent 54%,
-          rgba(1, 3, 12, 0.34) 84%,
-          rgba(1, 2, 8, 0.68) 100%
-        );
+      background: linear-gradient(
+        180deg,
+        transparent 68%,
+        rgba(1, 4, 12, 0.34) 88%,
+        rgba(1, 3, 9, 0.62) 100%
+      );
     }
 
-    /* Left-side semi-transparent scrolling code decoration */
+    /* Left decorative code stream: restrained opacity 0.10, small monospace, slow upward scroll */
     .code-stream {
       position: fixed;
-      left: clamp(14px, 2.2vw, 34px);
-      top: 9vh;
+      left: clamp(16px, 2.2vw, 34px);
+      top: 10vh;
       bottom: 12vh;
-      width: clamp(200px, 23vw, 310px);
+      width: clamp(185px, 20vw, 270px);
       z-index: 3;
       pointer-events: none;
       overflow: hidden;
-      opacity: 0.34;
+      opacity: 0.105;
       -webkit-mask-image: linear-gradient(
         180deg,
         transparent 0%,
-        rgba(0, 0, 0, 0.92) 15%,
-        rgba(0, 0, 0, 0.92) 85%,
+        #000 18%,
+        #000 82%,
         transparent 100%
       );
       mask-image: linear-gradient(
         180deg,
         transparent 0%,
-        rgba(0, 0, 0, 0.92) 15%,
-        rgba(0, 0, 0, 0.92) 85%,
+        #000 18%,
+        #000 82%,
         transparent 100%
       );
     }
@@ -93,131 +97,121 @@
       display: flex;
       flex-direction: column;
       will-change: transform;
-      animation: codeScroll 42s linear infinite;
+      animation: codeDrift 58s linear infinite;
     }
 
     .code-block {
-      font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace;
-      font-size: clamp(9.5px, 0.74vw, 11.2px);
-      line-height: 1.76;
-      letter-spacing: 0.015em;
+      font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+      font-weight: 300;
+      font-size: clamp(9px, 0.68vw, 10.2px);
+      line-height: 1.85;
+      letter-spacing: 0.03em;
       white-space: pre;
-      color: rgba(190, 222, 255, 0.80);
-      text-shadow: 0 0 10px rgba(72, 175, 255, 0.24);
-      padding-bottom: 24px;
+      color: #DCE8F8;
+      padding-bottom: 28px;
     }
 
-    .code-block .kw { color: rgba(176, 140, 255, 0.95); }
-    .code-block .fn { color: rgba(88, 240, 206, 0.95); }
-    .code-block .str { color: rgba(248, 224, 168, 0.94); }
-    .code-block .num { color: rgba(126, 204, 255, 0.95); }
-    .code-block .cm { color: rgba(132, 168, 212, 0.58); font-style: italic; }
-
-    @keyframes codeScroll {
+    @keyframes codeDrift {
       0% { transform: translateY(0); }
       100% { transform: translateY(-50%); }
     }
 
-    /* Greeting overlay: Merry Christmas + TO NANA */
+    /* 12-14s typography: blur-to-sharp + delicate upward float */
     .greeting {
       position: fixed;
       left: 50%;
-      bottom: clamp(20px, 4.6vh, 52px);
-      transform: translate(-50%, 14px);
+      bottom: clamp(22px, 4.8vh, 52px);
+      transform: translate(-50%, 16px);
       z-index: 4;
       pointer-events: none;
       text-align: center;
+      width: min(92vw, 720px);
       opacity: 0;
-      width: min(92vw, 760px);
-      will-change: opacity, transform;
+      filter: blur(10px);
+      will-change: opacity, transform, filter;
     }
 
     .greeting-title {
       font-family: 'Great Vibes', 'Snell Roundhand', 'Brush Script MT', 'Segoe Script', cursive;
       font-weight: 400;
-      font-size: clamp(44px, 5.8vw, 82px);
-      line-height: 1.08;
-      letter-spacing: 0.03em;
-      color: #f6fbff;
+      font-size: clamp(42px, 5.4vw, 78px);
+      line-height: 1.1;
+      letter-spacing: 0.025em;
+      color: #E8EEF5;
       text-shadow:
-        0 0 10px rgba(240, 250, 255, 0.90),
-        0 0 24px rgba(155, 214, 255, 0.62),
-        0 0 48px rgba(96, 174, 255, 0.36),
-        0 2px 16px rgba(1, 5, 18, 0.95);
+        0 0 12px rgba(232, 238, 245, 0.42),
+        0 0 28px rgba(159, 201, 255, 0.24),
+        0 2px 14px rgba(1, 4, 14, 0.85);
     }
 
-    .greeting-dedication {
-      margin-top: clamp(4px, 0.8vh, 9px);
+    .greeting-sub {
+      margin-top: clamp(5px, 0.9vh, 11px);
       display: inline-flex;
       align-items: center;
-      gap: clamp(10px, 1.8vw, 20px);
-      font-family: 'Cinzel', 'Cormorant Garamond', 'Didot', Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(13.5px, 1.45vw, 19px);
-      letter-spacing: 0.44em;
-      text-indent: 0.44em;
-      color: #f0f7ff;
+      gap: clamp(12px, 1.8vw, 22px);
+      font-family: 'Cormorant Garamond', 'Didot', Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(13px, 1.35vw, 18px);
+      letter-spacing: 0.4em;
+      text-indent: 0.4em;
+      color: rgba(232, 238, 245, 0.80);
       text-shadow:
-        0 0 10px rgba(225, 244, 255, 0.82),
-        0 0 24px rgba(120, 200, 255, 0.50),
-        0 2px 12px rgba(1, 5, 18, 0.98);
+        0 0 10px rgba(159, 201, 255, 0.22),
+        0 1px 10px rgba(1, 4, 14, 0.85);
       opacity: 0;
       transform: translateY(8px);
-      will-change: opacity, transform;
+      filter: blur(8px);
+      will-change: opacity, transform, filter;
     }
 
-    .greeting-line {
-      width: clamp(28px, 5vw, 60px);
+    .greeting-rule {
+      width: clamp(28px, 4.6vw, 54px);
       height: 1px;
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(225, 242, 255, 0.86) 50%,
+        rgba(232, 238, 245, 0.52) 50%,
         transparent 100%
       );
-      box-shadow: 0 0 8px rgba(175, 224, 255, 0.72);
     }
 
-    /* Subtle replay control */
+    /* Ultra-minimal thin-border capsule REPLAY button */
     .replay-btn {
       position: fixed;
-      right: clamp(14px, 2vw, 28px);
-      bottom: clamp(14px, 2.2vh, 26px);
+      right: clamp(16px, 2.2vw, 30px);
+      bottom: clamp(16px, 2.4vh, 28px);
       z-index: 5;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(200, 228, 255, 0.24);
-      background: rgba(5, 14, 34, 0.52);
+      border: 1px solid rgba(232, 238, 245, 0.20);
+      background: rgba(4, 10, 24, 0.30);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      color: rgba(228, 244, 255, 0.82);
+      color: rgba(232, 238, 245, 0.64);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-indent: 0.14em;
       cursor: pointer;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.6s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.8s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
     }
 
     .replay-btn.visible {
-      opacity: 0.72;
+      opacity: 0.65;
       pointer-events: auto;
     }
 
     .replay-btn:hover {
       opacity: 1;
-      color: #ffffff;
-      border-color: rgba(200, 234, 255, 0.6);
-      background: rgba(12, 28, 60, 0.72);
-      transform: translateY(-1px);
-    }
-
-    .replay-btn:active {
-      transform: translateY(0);
+      color: #E8EEF5;
+      border-color: rgba(232, 238, 245, 0.48);
+      background: rgba(10, 20, 42, 0.50);
     }
 
     .fallback-msg {
@@ -229,8 +223,8 @@
       justify-content: center;
       padding: 24px;
       text-align: center;
-      background: radial-gradient(circle at 50% 40%, #08152e, #01030b);
-      color: #d7e9ff;
+      background: #010309;
+      color: #E8EEF5;
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 14px;
       line-height: 1.7;
@@ -239,22 +233,22 @@
     @media (max-width: 720px) {
       .code-stream {
         left: 10px;
-        top: 5vh;
-        bottom: 62vh;
-        width: 165px;
-        opacity: 0.24;
+        top: 6vh;
+        bottom: 64vh;
+        width: 150px;
+        opacity: 0.085;
       }
       .code-block {
         font-size: 8px;
-        line-height: 1.62;
+        line-height: 1.7;
       }
       .greeting {
         bottom: 5.5vh;
       }
       .greeting-title {
-        font-size: clamp(38px, 11.2vw, 56px);
+        font-size: clamp(36px, 11vw, 54px);
       }
-      .greeting-dedication {
+      .greeting-sub {
         font-size: 13px;
         letter-spacing: 0.34em;
         text-indent: 0.34em;
@@ -272,7 +266,7 @@
 </head>
 <body>
   <div id="canvas-wrap"></div>
-  <div class="vignette"></div>
+  <div class="bottom-scrim"></div>
 
   <aside class="code-stream" aria-hidden="true">
     <div class="code-track" id="code-track"></div>
@@ -280,18 +274,15 @@
 
   <header class="greeting" id="greeting">
     <h1 class="greeting-title">Merry Christmas</h1>
-    <div class="greeting-dedication" id="dedication">
-      <span class="greeting-line"></span>
+    <div class="greeting-sub" id="greeting-sub">
+      <span class="greeting-rule"></span>
       <span>TO NANA</span>
-      <span class="greeting-line"></span>
+      <span class="greeting-rule"></span>
     </div>
   </header>
 
-  <button class="replay-btn" id="replay-btn" type="button" title="Replay animation">
-    <span>&#x21BB;</span>
-    <span>REPLAY</span>
-  </button>
-
+  <button class="replay-btn" id="replay-btn" type="button" title="Replay">REPLAY</button>
+  <div class="black-veil" id="black-veil"></div>
   <div class="fallback-msg" id="fallback-msg"></div>
 
   <script type="module">
@@ -299,65 +290,58 @@
     import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
     import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
     import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+    import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
     import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-    // Concise, non-clipped poetic code lines for the left decorative column
-    const codeSnippetHtml = [
-      `<span class="cm">// winter night · aurora field</span>`,
-      `<span class="kw">const</span> recipient = <span class="str">"TO NANA"</span>;`,
-      `<span class="kw">const</span> wish = <span class="str">"Merry Christmas"</span>;`,
-      ``,
-      `<span class="kw">uniform float</span> uTime;`,
-      `<span class="kw">vec3</span> emerald = <span class="fn">vec3</span>(<span class="num">0.08</span>,<span class="num">0.98</span>,<span class="num">0.68</span>);`,
-      `<span class="kw">vec3</span> violet  = <span class="fn">vec3</span>(<span class="num">0.64</span>,<span class="num">0.30</span>,<span class="num">1.00</span>);`,
-      `<span class="kw">vec3</span> arctic  = <span class="fn">vec3</span>(<span class="num">0.18</span>,<span class="num">0.58</span>,<span class="num">1.00</span>);`,
-      ``,
-      `<span class="kw">function</span> <span class="fn">spiralHelix</span>(u) {`,
-      `  <span class="kw">const</span> th = u * <span class="num">6.5</span> * TAU;`,
-      `  <span class="kw">const</span> r  = <span class="num">3.5</span> * <span class="fn">pow</span>(<span class="num">1</span>-u, <span class="num">0.92</span>);`,
-      `  <span class="kw">return</span> [r*<span class="fn">cos</span>(th), y, r*<span class="fn">sin</span>(th)];`,
-      `}`,
-      ``,
-      `<span class="cm">// 16,000 silver stardust nodes</span>`,
-      `<span class="kw">const</span> tree = <span class="kw">new</span> <span class="fn">Stardust</span>({`,
-      `  count: <span class="num">16000</span>,`,
-      `  tone: <span class="str">"cold-silver"</span>,`,
-      `  shimmer: <span class="num">0.94</span>,`,
-      `});`,
-      ``,
-      `<span class="kw">const</span> jewels = <span class="fn">ignite</span>({`,
-      `  ruby: <span class="str">"#ff1a40"</span>,`,
-      `  gold: <span class="str">"#ffc63e"</span>,`,
-      `  snowflakes: <span class="num">88</span>,`,
-      `});`,
-      ``,
-      `<span class="cm">// UnrealBloomPass post-fx</span>`,
-      `<span class="kw">const</span> bloom = <span class="kw">new</span> <span class="fn">BloomPass</span>(`,
-      `  res, <span class="num">0.56</span>, <span class="num">0.50</span>, <span class="num">0.46</span>`,
-      `);`,
-      ``,
-      `<span class="kw">function</span> <span class="fn">lakeReflect</span>(scene) {`,
-      `  ripples.<span class="fn">expand</span>(t &gt;= <span class="num">10.0</span>);`,
-      `  <span class="kw">return</span> <span class="fn">mirrorY</span>(tree, <span class="num">-0.04</span>);`,
-      `}`,
-      ``,
-      `<span class="cm">// every starlight frame for you</span>`,
-      `<span class="fn">render</span>({ to: <span class="str">"NANA"</span>, snow: <span class="num">1800</span> });`,
+    // Subtle decorative code lines (restrained silver-ice aesthetic)
+    const codeLines = [
+      '// solstice.glsl · northern sky',
+      'const dedication = "TO NANA";',
+      'const palette = {',
+      '  silver:    "#E8EEF5",',
+      '  iceBlue:   "#9FC9FF",',
+      '  champagne: "#E9C98B",',
+      '  burgundy:  "#A8324A",',
+      '};',
+      '',
+      'uniform float uTime;',
+      'float auroraCurtain(vec2 uv) {',
+      '  float f = strand(uv.x * 26.0);',
+      '  return f * fadeY(uv.y) * 0.28;',
+      '}',
+      '',
+      'vec3 helix(float u) {',
+      '  float a = u * 6.5 * TAU;',
+      '  float r = 3.4 * pow(1.0 - u, 0.92);',
+      '  return vec3(cos(a)*r, y, sin(a)*r);',
+      '}',
+      '',
+      'const stardust = new Field({',
+      '  particles: 50000,',
+      '  blending:  AdditiveBlending,',
+      '  periodSec: 40.0,',
+      '});',
+      '',
+      'composer.addPass(bloomPass);',
+      'composer.addPass(bokehPass);',
+      'composer.addPass(filmVignette);',
+      '',
+      '// quiet starlight · Merry Christmas',
+      'present({ to: "NANA", fps: 60 });',
     ].join('\n');
 
     const codeTrack = document.getElementById('code-track');
-    codeTrack.innerHTML = `<pre class="code-block">${codeSnippetHtml}</pre><pre class="code-block">${codeSnippetHtml}</pre>`;
+    codeTrack.innerHTML = `<pre class="code-block">${codeLines}</pre><pre class="code-block">${codeLines}</pre>`;
 
     const wrap = document.getElementById('canvas-wrap');
+    const blackVeil = document.getElementById('black-veil');
     const greetingEl = document.getElementById('greeting');
-    const dedicationEl = document.getElementById('dedication');
+    const greetingSubEl = document.getElementById('greeting-sub');
     const replayBtn = document.getElementById('replay-btn');
     const fallbackEl = document.getElementById('fallback-msg');
 
-    function showFallback(msg) {
-      fallbackEl.style.display = 'flex';
-      fallbackEl.textContent = msg;
-    }
+    const isMobile = Math.min(window.innerWidth, window.innerHeight) < 760 || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
 
     let renderer;
     try {
@@ -367,7 +351,8 @@
         alpha: false,
       });
     } catch (err) {
-      showFallback('Unable to initialize WebGL on this browser. Please open in Chrome, Safari, or Edge.');
+      fallbackEl.style.display = 'flex';
+      fallbackEl.textContent = 'WebGL is unavailable in this browser. Please open in Chrome, Safari, or Edge.';
       throw err;
     }
 
@@ -375,40 +360,99 @@
     renderer.setPixelRatio(dpr);
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.96;
+    renderer.toneMappingExposure = 0.95;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     wrap.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x01030b);
-    scene.fog = new THREE.FogExp2(0x020612, 0.011);
+    scene.background = new THREE.Color(0x010309);
+    scene.fog = new THREE.FogExp2(0x020612, 0.0095);
 
-    const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 260);
-    const lookTarget = new THREE.Vector3(0, 5.45, 0);
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 280);
+    const lookTarget = new THREE.Vector3(0, 5.25, 0);
 
-    function computeBaseCameraZ(aspect) {
-      if (aspect >= 1.0) return 22.0;
-      return THREE.MathUtils.clamp(17.4 / Math.max(aspect, 0.42), 23.0, 35.5);
+    function computeCamRadius(aspect) {
+      if (aspect >= 1.0) return 21.2;
+      return THREE.MathUtils.clamp(16.6 / Math.max(aspect, 0.42), 22.8, 34.5);
     }
-
-    let baseCamZ = computeBaseCameraZ(window.innerWidth / window.innerHeight);
-    camera.position.set(0, 5.4, baseCamZ);
+    let baseCamRadius = computeCamRadius(window.innerWidth / window.innerHeight);
+    camera.position.set(0, 4.4, baseCamRadius + 4.0);
     camera.lookAt(lookTarget);
 
-    // Post-processing with UnrealBloomPass — tuned for crisp luxury glow without whiteout
+    // =========================================================================
+    // POST-PROCESSING: RenderPass -> UnrealBloomPass -> BokehPass -> Film/Vignette -> OutputPass
+    // =========================================================================
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
 
+    // Exact spec: UnrealBloomPass(strength 0.8~1.1, radius 0.6, threshold 0.15)
     const bloomPass = new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.56, // strength
-      0.50, // radius
-      0.46  // threshold
+      0.88, // strength
+      0.60, // radius
+      0.15  // threshold
     );
     composer.addPass(bloomPass);
+
+    // Subtle cinema Depth of Field focused dynamically on the tree
+    const bokehPass = new BokehPass(scene, camera, {
+      focus: baseCamRadius,
+      aperture: 0.000045,
+      maxblur: 0.0028,
+    });
+    if (!isMobile) {
+      composer.addPass(bokehPass);
+    }
+
+    // Subtle 35mm film grain + soft luxury vignette
+    const filmVignettePass = new ShaderPass({
+      uniforms: {
+        tDiffuse: { value: null },
+        uTime: { value: 0 },
+        uGrain: { value: 0.020 },
+        uVignette: { value: 0.48 },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D tDiffuse;
+        uniform float uTime;
+        uniform float uGrain;
+        uniform float uVignette;
+        varying vec2 vUv;
+
+        float hash(vec2 p) {
+          vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+          p3 += dot(p3, p3.yzx + 33.33);
+          return fract((p3.x + p3.y) * p3.z);
+        }
+
+        void main() {
+          vec4 tex = texture2D(tDiffuse, vUv);
+          vec3 col = tex.rgb;
+
+          // Subtle corner vignette
+          vec2 d = (vUv - 0.5) * vec2(1.15, 1.0);
+          float vig = smoothstep(0.92, 0.34, length(d));
+          col *= mix(1.0 - uVignette, 1.0, vig);
+
+          // Ultra-fine cinema film grain
+          float g = hash(vUv * 1200.0 + fract(uTime * 17.31)) - 0.5;
+          col += vec3(g) * uGrain * (0.45 + 0.55 * vig);
+
+          gl_FragColor = vec4(max(col, 0.0), tex.a);
+        }
+      `,
+    });
+    composer.addPass(filmVignettePass);
     composer.addPass(new OutputPass());
 
-    // Helper math
+    // Math utilities
     const clamp01 = (v) => Math.max(0, Math.min(1, v));
     const smoothstep = (e0, e1, x) => {
       const t = clamp01((x - e0) / (e1 - e0));
@@ -419,173 +463,180 @@
       const t = clamp01(x);
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     };
+    const easeInOutSine = (x) => -(Math.cos(Math.PI * clamp01(x)) - 1) / 2;
     const easeOutBack = (x) => {
       const t = clamp01(x);
-      const c1 = 1.70158;
+      const c1 = 1.45;
       const c3 = c1 + 1;
       return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
     };
 
-    // Deterministic seeded PRNG
-    let seed = 20261225;
+    // Seeded deterministic PRNG
+    let seed = 20261224;
     function rand() {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       return seed / 4294967296;
     }
 
-    // Scene lighting for 3D star & glossy ornaments
-    scene.add(new THREE.AmbientLight(0x7ca8dc, 0.72));
-    const topLight = new THREE.PointLight(0xdff2ff, 14, 32, 1.6);
-    topLight.position.set(0, 11.4, 3.0);
-    scene.add(topLight);
-    const auroraLight = new THREE.DirectionalLight(0x4be8c8, 0.65);
-    auroraLight.position.set(-8, 18, -14);
-    scene.add(auroraLight);
-    const warmBounce = new THREE.PointLight(0xffcf82, 0, 18, 1.8);
-    warmBounce.position.set(0, 4.8, 5.2);
-    scene.add(warmBounce);
+    // Subtle procedural metallic environment reflection map for champagne gold & wine baubles
+    const pmremGen = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x040a18);
+    const envLight1 = new THREE.Mesh(
+      new THREE.PlaneGeometry(10, 4),
+      new THREE.MeshBasicMaterial({ color: 0x9fc9ff, side: THREE.DoubleSide })
+    );
+    envLight1.position.set(0, 6, -6);
+    envLight1.lookAt(0, 0, 0);
+    const envLight2 = new THREE.Mesh(
+      new THREE.PlaneGeometry(8, 3),
+      new THREE.MeshBasicMaterial({ color: 0xe9c98b, side: THREE.DoubleSide })
+    );
+    envLight2.position.set(6, 2, 5);
+    envLight2.lookAt(0, 0, 0);
+    const envLight3 = new THREE.Mesh(
+      new THREE.PlaneGeometry(8, 3),
+      new THREE.MeshBasicMaterial({ color: 0xe8eef5, side: THREE.DoubleSide })
+    );
+    envLight3.position.set(-6, 4, 4);
+    envLight3.lookAt(0, 0, 0);
+    envScene.add(envLight1, envLight2, envLight3);
+    scene.environment = pmremGen.fromScene(envScene, 0.04).texture;
+    pmremGen.dispose();
+
+    // Restrained studio lighting for baubles & star core
+    scene.add(new THREE.AmbientLight(0x88b0dc, 0.45));
+    const keyLight = new THREE.DirectionalLight(0xe8eef5, 1.15);
+    keyLight.position.set(5, 12, 9);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x9fc9ff, 0.75);
+    rimLight.position.set(-8, 10, -10);
+    scene.add(rimLight);
 
     // =========================================================================
-    // 1. DEEP BLUE-BLACK NIGHT SKY + TWINKLING STARS + MULTI-CURTAIN AURORA
+    // 1. DEEP NAVY-TO-BLACK SKY DOME + FINE TWINKLING STARFIELD
     // =========================================================================
-    const skyGeo = new THREE.SphereGeometry(148, 48, 32);
     const skyMat = new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
       uniforms: { uTime: { value: 0 } },
       vertexShader: `
-        varying vec3 vWorldPos;
+        varying vec3 vDir;
         void main() {
           vec4 wp = modelMatrix * vec4(position, 1.0);
-          vWorldPos = wp.xyz;
+          vDir = normalize(wp.xyz);
           gl_Position = projectionMatrix * viewMatrix * wp;
         }
       `,
       fragmentShader: `
         uniform float uTime;
-        varying vec3 vWorldPos;
+        varying vec3 vDir;
         void main() {
-          vec3 dir = normalize(vWorldPos);
-          float h = clamp(dir.y * 0.5 + 0.5, 0.0, 1.0);
-          vec3 zenith  = vec3(0.004, 0.009, 0.028);
-          vec3 midSky  = vec3(0.011, 0.026, 0.072);
-          vec3 horizon = vec3(0.024, 0.055, 0.125);
-          vec3 col = mix(horizon, midSky, smoothstep(0.47, 0.66, h));
-          col = mix(col, zenith, smoothstep(0.65, 0.94, h));
-
-          // Soft atmospheric aurora wash high across the upper sky
-          float band = smoothstep(0.56, 0.72, h) * smoothstep(0.96, 0.74, h);
-          float w1 = 0.5 + 0.5 * sin(dir.x * 4.2 + uTime * 0.18);
-          float w2 = 0.5 + 0.5 * cos(dir.x * 2.5 - uTime * 0.12 + dir.z * 1.8);
-          vec3 skyAura = mix(vec3(0.02, 0.24, 0.20), vec3(0.16, 0.07, 0.30), w1);
-          skyAura = mix(skyAura, vec3(0.04, 0.14, 0.32), w2 * 0.45);
-          col += skyAura * band * 0.34;
-
+          float h = clamp(vDir.y, -0.2, 1.0);
+          // Kept strictly below bloom threshold (0.15) for deep velvet contrast
+          vec3 nearBlack = vec3(0.002, 0.004, 0.011);
+          vec3 deepNavy  = vec3(0.008, 0.017, 0.042);
+          vec3 lowMist   = vec3(0.018, 0.036, 0.075);
+          vec3 col = mix(lowMist, deepNavy, smoothstep(0.0, 0.28, h));
+          col = mix(col, nearBlack, smoothstep(0.24, 0.82, h));
           gl_FragColor = vec4(col, 1.0);
         }
       `,
     });
-    scene.add(new THREE.Mesh(skyGeo, skyMat));
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(160, 48, 32), skyMat));
 
-    // Distant Starfield (2,400 crisp stars)
-    const STAR_COUNT = 2400;
-    const starPos = new Float32Array(STAR_COUNT * 3);
-    const starSize = new Float32Array(STAR_COUNT);
-    const starPhase = new Float32Array(STAR_COUNT);
-    const starColor = new Float32Array(STAR_COUNT * 3);
-    for (let i = 0; i < STAR_COUNT; i++) {
-      const theta = rand() * Math.PI * 2;
-      const phi = Math.acos(0.06 + rand() * 0.94);
-      const r = 75 + rand() * 48;
-      starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      starPos[i * 3 + 1] = r * Math.cos(phi) + 1.2;
-      starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-      starSize[i] = 0.55 + Math.pow(rand(), 2.8) * 2.1;
-      starPhase[i] = rand() * Math.PI * 2;
-      const tint = rand();
-      if (tint < 0.62) {
-        starColor[i * 3] = 0.86; starColor[i * 3 + 1] = 0.93; starColor[i * 3 + 2] = 1.0;
-      } else if (tint < 0.86) {
-        starColor[i * 3] = 0.66; starColor[i * 3 + 1] = 0.88; starColor[i * 3 + 2] = 1.0;
-      } else {
-        starColor[i * 3] = 0.82; starColor[i * 3 + 1] = 0.74; starColor[i * 3 + 2] = 1.0;
-      }
+    // Fine Starfield (2,800 varied stars with gentle twinkle)
+    const SKY_STARS = isMobile ? 1600 : 2800;
+    const sPos = new Float32Array(SKY_STARS * 3);
+    const sSize = new Float32Array(SKY_STARS);
+    const sSeed = new Float32Array(SKY_STARS);
+    const sCol = new Float32Array(SKY_STARS * 3);
+    for (let i = 0; i < SKY_STARS; i++) {
+      const th = rand() * Math.PI * 2;
+      const phi = Math.acos(0.05 + rand() * 0.95);
+      const r = 82 + rand() * 52;
+      sPos[i * 3] = r * Math.sin(phi) * Math.cos(th);
+      sPos[i * 3 + 1] = r * Math.cos(phi) + 0.8;
+      sPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(th);
+      sSize[i] = 0.45 + Math.pow(rand(), 3.6) * 2.1;
+      sSeed[i] = rand() * 100.0;
+      const pick = rand();
+      if (pick < 0.65) { sCol[i*3]=0.91; sCol[i*3+1]=0.94; sCol[i*3+2]=0.97; }
+      else if (pick < 0.90) { sCol[i*3]=0.62; sCol[i*3+1]=0.79; sCol[i*3+2]=1.00; }
+      else { sCol[i*3]=0.91; sCol[i*3+1]=0.82; sCol[i*3+2]=0.64; }
     }
-    const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-    starGeo.setAttribute('aSize', new THREE.BufferAttribute(starSize, 1));
-    starGeo.setAttribute('aPhase', new THREE.BufferAttribute(starPhase, 1));
-    starGeo.setAttribute('aColor', new THREE.BufferAttribute(starColor, 3));
-
-    const starMat = new THREE.ShaderMaterial({
+    const sGeo = new THREE.BufferGeometry();
+    sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+    sGeo.setAttribute('aSize', new THREE.BufferAttribute(sSize, 1));
+    sGeo.setAttribute('aSeed', new THREE.BufferAttribute(sSeed, 1));
+    sGeo.setAttribute('aCol', new THREE.BufferAttribute(sCol, 3));
+    const sMat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       uniforms: { uTime: { value: 0 }, uPixelRatio: { value: dpr } },
       vertexShader: `
         attribute float aSize;
-        attribute float aPhase;
-        attribute vec3 aColor;
+        attribute float aSeed;
+        attribute vec3 aCol;
         uniform float uTime;
         uniform float uPixelRatio;
-        varying vec3 vColor;
-        varying float vTwinkle;
+        varying vec3 vCol;
+        varying float vBright;
         void main() {
-          vColor = aColor;
-          vTwinkle = 0.52 + 0.48 * sin(uTime * (1.2 + mod(aPhase, 2.2)) + aPhase * 5.0);
+          vCol = aCol;
+          vBright = 0.55 + 0.45 * sin(uTime * (0.8 + mod(aSeed, 1.4)) + aSeed);
           vec4 mv = modelViewMatrix * vec4(position, 1.0);
           gl_Position = projectionMatrix * mv;
-          gl_PointSize = aSize * uPixelRatio * (140.0 / max(-mv.z, 1.0));
+          gl_PointSize = aSize * uPixelRatio * (105.0 / max(-mv.z, 1.0));
         }
       `,
       fragmentShader: `
-        varying vec3 vColor;
-        varying float vTwinkle;
+        varying vec3 vCol;
+        varying float vBright;
         void main() {
           float d = length(gl_PointCoord - 0.5);
           if (d > 0.5) discard;
-          float core = exp(-d * d * 30.0);
-          float glow = smoothstep(0.5, 0.0, d) * 0.35;
-          gl_FragColor = vec4(vColor * (core + glow) * vTwinkle * 0.85, (core + glow) * vTwinkle);
+          float g = exp(-d * d * 36.0);
+          gl_FragColor = vec4(vCol * g * vBright * 0.42, g * vBright);
         }
       `,
     });
-    scene.add(new THREE.Points(starGeo, starMat));
+    scene.add(new THREE.Points(sGeo, sMat));
 
-    // Volumetric Multi-Curtain Aurora (emerald green, arctic blue, violet) spanning top sky
-    const auroraUniformsList = [];
-    const auroraConfigs = [
-      { y: 15.6, z: -28, width: 78, height: 14.5, curve: 12, speed: 0.24, offset: 0.2, opacity: 1.05, rotY: 0.05 },
-      { y: 17.8, z: -36, width: 92, height: 17.0, curve: 17, speed: 0.18, offset: 2.3, opacity: 0.92, rotY: -0.07 },
-      { y: 20.2, z: -45, width: 108, height: 19.5, curve: 22, speed: 0.14, offset: 4.8, opacity: 0.78, rotY: 0.04 },
-    ];
-
+    // =========================================================================
+    // 2. SILKY VERTICAL-CURTAIN AURORA (EMERALD -> CYAN -> PALE VIOLET, ALPHA <= 0.35)
+    // =========================================================================
+    const auroraUniforms = [];
     const auroraVert = `
       uniform float uTime;
       uniform float uOffset;
-      uniform float uCurve;
+      uniform float uArc;
       varying vec2 vUv;
-      varying float vWave;
+      varying float vShift;
       void main() {
         vUv = uv;
-        vec3 pos = position;
+        vec3 p = position;
         float nx = (uv.x - 0.5) * 2.0;
-        pos.z += nx * nx * uCurve;
-        float fold1 = sin(nx * 4.4 + uTime * 0.28 + uOffset) * 2.6;
-        float fold2 = cos(nx * 7.6 - uTime * 0.20 + uOffset * 1.7) * 1.3;
-        pos.z += (fold1 + fold2) * (0.35 + uv.y * 0.65);
-        pos.y += sin(nx * 3.0 + uTime * 0.18 + uOffset) * 1.4;
-        vWave = fold1 * 0.25 + fold2 * 0.2;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+        // Graceful sweeping vertical curtain arc across upper sky
+        p.z += nx * nx * uArc;
+        float ribbon = sin(nx * 3.6 + uTime * 0.15 + uOffset) * 3.4
+                     + cos(nx * 6.8 - uTime * 0.11 + uOffset * 1.4) * 1.5;
+        p.z += ribbon * (0.3 + 0.7 * uv.y);
+        // Subtle meandering lower curtain height
+        p.y += sin(nx * 2.8 + uTime * 0.12 + uOffset) * 1.4
+             + cos(nx * 5.2 - uTime * 0.09 + uOffset) * 0.55;
+        vShift = ribbon * 0.12;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
       }
     `;
 
     const auroraFrag = `
       uniform float uTime;
       uniform float uOffset;
-      uniform float uOpacity;
+      uniform float uMaxAlpha;
       varying vec2 vUv;
-      varying float vWave;
+      varying float vShift;
 
       float hash(vec2 p) {
         return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -600,57 +651,62 @@
           u.y
         );
       }
-      float fbm(vec2 p) {
-        float v = 0.0;
-        float a = 0.5;
-        for (int i = 0; i < 4; i++) {
-          v += a * noise(p);
-          p = p * 2.04 + vec2(13.1, 7.7);
-          a *= 0.5;
-        }
-        return v;
-      }
 
       void main() {
-        float t = uTime * 0.16 + uOffset;
-        float xWarp = vUv.x * 5.6 + fbm(vec2(vUv.x * 2.8 + t * 0.65, vUv.y * 1.1 - t * 0.3)) * 1.4;
-        float rays = 0.38 + 0.62 * sin(xWarp * 9.0 + t * 2.4);
-        float fineRays = fbm(vec2(vUv.x * 18.0 - t * 0.95, vUv.y * 1.6));
-        float curtain = fbm(vec2(vUv.x * 3.4 + t * 0.45, vUv.y * 2.0 - t * 0.25));
+        float t = uTime * 0.10 + uOffset;
 
-        float lowerEdge = smoothstep(0.0, 0.22, vUv.y);
-        float upperFade = pow(smoothstep(1.0, 0.14, vUv.y), 1.32);
-        float horizFade = smoothstep(0.0, 0.14, vUv.x) * smoothstep(1.0, 0.86, vUv.x);
+        // Strong vertical anisotropy: crisp silky vertical filaments, never round blobs
+        float warp = noise(vec2(vUv.x * 4.5 + t * 0.35, vUv.y * 0.45 - t * 0.12)) * 0.85;
+        float xCoord = vUv.x * 24.0 + warp * 4.2;
 
-        float intensity = lowerEdge * upperFade * horizFade * (0.42 + 0.58 * rays) * (0.50 + 0.72 * fineRays) * smoothstep(0.16, 0.74, curtain);
+        float strand1 = pow(0.5 + 0.5 * sin(xCoord * 2.4 + t * 1.4), 3.0);
+        float strand2 = pow(0.5 + 0.5 * sin(xCoord * 5.7 - t * 1.9 + 1.3), 4.0);
+        float fineSilk = noise(vec2(vUv.x * 64.0 + warp * 8.0, vUv.y * 0.65 - t * 0.25));
+        float macroMask = smoothstep(0.24, 0.82, noise(vec2(vUv.x * 3.8 + t * 0.22, 0.4 + vUv.y * 0.35)));
 
-        vec3 colGreen  = vec3(0.08, 0.98, 0.66);
-        vec3 colBlue   = vec3(0.16, 0.58, 1.00);
-        vec3 colPurple = vec3(0.66, 0.28, 1.00);
+        float filaments = (0.30 + 0.55 * strand1 + 0.42 * strand2) * (0.42 + 0.58 * fineSilk) * macroMask;
 
-        float colorShift = clamp(vUv.y * 1.18 + 0.22 * sin(vUv.x * 5.5 + t * 1.2 + vWave), 0.0, 1.0);
-        vec3 col = mix(colGreen, colBlue, smoothstep(0.14, 0.54, colorShift));
-        col = mix(col, colPurple, smoothstep(0.46, 0.88, colorShift));
+        // Luminous lower edge curving gently up into tall delicate vertical streamers
+        float lowerWave = 0.08 * sin(vUv.x * 10.0 + t * 1.1);
+        float y = clamp(vUv.y + lowerWave, 0.0, 1.0);
+        float lowerCut = smoothstep(0.02, 0.14, y);
+        float upperStream = pow(smoothstep(1.0, 0.10, y), 1.65);
+        float sideFade = smoothstep(0.0, 0.16, vUv.x) * smoothstep(1.0, 0.84, vUv.x);
 
-        // Bright lower green-cyan ionization border
-        float rim = smoothstep(0.04, 0.18, vUv.y) * smoothstep(0.38, 0.14, vUv.y);
-        col += vec3(0.12, 0.48, 0.38) * rim * 0.75;
+        // Restrained aurora palette: emerald -> cyan -> pale violet
+        vec3 colEmerald = vec3(0.08, 0.80, 0.56);
+        vec3 colCyan    = vec3(0.22, 0.72, 0.92);
+        vec3 colViolet  = vec3(0.64, 0.44, 0.98);
 
-        float alpha = clamp(intensity * uOpacity * 0.92, 0.0, 1.0);
-        gl_FragColor = vec4(col * alpha * 1.15, alpha);
+        float grad = clamp(y * 1.32 + 0.14 * sin(vUv.x * 7.0 + t + vShift), 0.0, 1.0);
+        vec3 col = mix(colEmerald, colCyan, smoothstep(0.08, 0.42, grad));
+        col = mix(col, colViolet, smoothstep(0.36, 0.78, grad));
+
+        // Crisp slender bright ionization rim right along lower curtain skirt
+        float skirt = smoothstep(0.04, 0.13, y) * smoothstep(0.28, 0.12, y);
+        col += vec3(0.10, 0.36, 0.32) * skirt * (0.5 + 0.5 * strand1);
+
+        // Strictly capped alpha <= 0.35 for understated luxury atmosphere
+        float alpha = clamp(lowerCut * upperStream * sideFade * filaments * uMaxAlpha, 0.0, 0.34);
+        gl_FragColor = vec4(col * alpha * 0.92, alpha);
       }
     `;
 
-    for (const cfg of auroraConfigs) {
-      const geo = new THREE.PlaneGeometry(cfg.width, cfg.height, 128, 24);
+    const auroraLayers = [
+      { y: 15.8, z: -34, w: 86, h: 16.5, arc: 15, offset: 0.4, maxAlpha: 0.32, rotY: 0.05 },
+      { y: 17.5, z: -44, w: 102, h: 19.0, arc: 20, offset: 2.7, maxAlpha: 0.25, rotY: -0.06 },
+      { y: 19.4, z: -55, w: 118, h: 21.0, arc: 26, offset: 5.1, maxAlpha: 0.18, rotY: 0.03 },
+    ];
+    for (const cfg of auroraLayers) {
+      const geo = new THREE.PlaneGeometry(cfg.w, cfg.h, 140, 28);
       const uniforms = {
         uTime: { value: 0 },
         uOffset: { value: cfg.offset },
-        uCurve: { value: cfg.curve },
-        uOpacity: { value: cfg.opacity },
+        uArc: { value: cfg.arc },
+        uMaxAlpha: { value: cfg.maxAlpha },
       };
-      auroraUniformsList.push({ uniforms, speed: cfg.speed });
-      const mat = new THREE.ShaderMaterial({
+      auroraUniforms.push(uniforms);
+      const mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({
         uniforms,
         vertexShader: auroraVert,
         fragmentShader: auroraFrag,
@@ -658,100 +714,117 @@
         depthWrite: false,
         side: THREE.DoubleSide,
         blending: THREE.AdditiveBlending,
-      });
-      const mesh = new THREE.Mesh(geo, mat);
+      }));
       mesh.position.set(0, cfg.y, cfg.z);
       mesh.rotation.y = cfg.rotY;
       scene.add(mesh);
     }
 
     // =========================================================================
-    // 2. DISTANT LOW SNOWY MOUNTAIN SILHOUETTES (SAFE NON-NEGATIVE POW -> ZERO NaN)
+    // 3. MULTI-LAYER ATMOSPHERIC-PERSPECTIVE SNOWY MOUNTAIN RIDGELINES
     // =========================================================================
-    function createMountainRange({ radius, zOffset, maxHeight, segments, seedOffset, tint }) {
-      const geo = new THREE.PlaneGeometry(radius * 2.2, maxHeight, segments, 18);
+    function createAlpineRange({ width, zBase, maxH, segX, seedVal, darkCol, snowCol, mistFactor, valleyStrength }) {
+      const geo = new THREE.PlaneGeometry(width, maxH, segX, 24);
       const pos = geo.attributes.position;
-      const heights = new Float32Array(pos.count);
+      const hAttr = new Float32Array(pos.count);
+      const ridgeAttr = new Float32Array(pos.count);
 
-      function ridgeNoise(x) {
-        let h = 0;
-        h += Math.abs(Math.sin(x * 0.075 + seedOffset)) * 1.0;
-        h += Math.abs(Math.cos(x * 0.165 - seedOffset * 1.4)) * 0.55;
-        h += Math.abs(Math.sin(x * 0.34 + seedOffset * 2.3)) * 0.26;
-        h += Math.abs(Math.cos(x * 0.72 + seedOffset * 0.7)) * 0.11;
-        return h / 1.92;
+      // Multi-octave ridged noise for organic alpine peaks (never flat blocks)
+      function fbmRidge(x) {
+        let sum = 0, amp = 1.0, freq = 0.058, norm = 0;
+        for (let o = 0; o < 5; o++) {
+          const n = 1.0 - Math.abs(Math.sin(x * freq + seedVal * (o + 1.37) + Math.cos(x * freq * 0.43 + o)));
+          sum += Math.pow(Math.max(0, n), 1.65) * amp;
+          norm += amp;
+          amp *= 0.50;
+          freq *= 2.08;
+        }
+        return sum / norm;
       }
 
       for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i);
-        const yNorm = clamp01((pos.getY(i) + maxHeight * 0.5) / maxHeight);
-        const valleyDip = 0.50 + 0.50 * smoothstep(2.0, 26.0, Math.abs(x));
-        const edgeFade = smoothstep(radius * 1.12, radius * 0.72, Math.abs(x));
-        const peak = ridgeNoise(x) * maxHeight * valleyDip * edgeFade;
-        const y = Math.pow(yNorm, 1.08) * peak;
-
-        const arcZ = zOffset + (x * x) * 0.0085 + (1.0 - yNorm) * 2.6;
-        pos.setXYZ(i, x, y - 0.15, arcZ);
-        heights[i] = yNorm;
+        const yn = clamp01((pos.getY(i) + maxH * 0.5) / maxH);
+        const valley = (1.0 - valleyStrength) + valleyStrength * smoothstep(2.5, 24.0, Math.abs(x));
+        const edge = smoothstep(width * 0.52, width * 0.34, Math.abs(x));
+        const peak = fbmRidge(x) * maxH * valley * edge;
+        // Subtle rocky micro-relief along slopes
+        const micro = (Math.sin(x * 0.9 + yn * 8.0 + seedVal) * 0.08) * yn * (1.0 - yn);
+        const y = Math.pow(yn, 1.06) * peak + micro;
+        const z = zBase + (x * x) * 0.0068 + (1.0 - yn) * 2.8;
+        pos.setXYZ(i, x, y - 0.12, z);
+        hAttr[i] = yn;
+        ridgeAttr[i] = peak / Math.max(maxH, 0.01);
       }
-      geo.setAttribute('aHeightNorm', new THREE.BufferAttribute(heights, 1));
+      geo.setAttribute('aH', new THREE.BufferAttribute(hAttr, 1));
+      geo.setAttribute('aRidge', new THREE.BufferAttribute(ridgeAttr, 1));
       geo.computeVertexNormals();
       geo.computeBoundingSphere();
 
       const mat = new THREE.ShaderMaterial({
         uniforms: {
-          uTint: { value: new THREE.Color(tint) },
-          uTime: { value: 0 },
+          uDark: { value: new THREE.Color(darkCol) },
+          uSnow: { value: new THREE.Color(snowCol) },
+          uMist: { value: mistFactor },
         },
         vertexShader: `
-          attribute float aHeightNorm;
+          attribute float aH;
+          attribute float aRidge;
           varying float vH;
+          varying float vRidge;
           varying vec3 vNormal;
-          varying vec3 vPos;
+          varying float vX;
           void main() {
-            vH = aHeightNorm;
+            vH = aH;
+            vRidge = aRidge;
             vNormal = normalize(normalMatrix * normal);
-            vec4 wp = modelMatrix * vec4(position, 1.0);
-            vPos = wp.xyz;
-            gl_Position = projectionMatrix * viewMatrix * wp;
+            vX = position.x;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
           }
         `,
         fragmentShader: `
-          uniform vec3 uTint;
-          uniform float uTime;
+          uniform vec3 uDark;
+          uniform vec3 uSnow;
+          uniform float uMist;
           varying float vH;
+          varying float vRidge;
           varying vec3 vNormal;
-          varying vec3 vPos;
+          varying float vX;
           void main() {
-            vec3 shadowCol = vec3(0.010, 0.022, 0.056);
-            vec3 snowCol = uTint;
-            float snowCap = smoothstep(0.42, 0.94, vH);
-            float ridge = smoothstep(0.15, 0.85, max(vNormal.y, 0.0));
-            vec3 col = mix(shadowCol, snowCol, snowCap * (0.42 + 0.58 * ridge));
+            // Directional moonlit facet shading so mountain planes feel sculptural
+            vec3 lightDir = normalize(vec3(-0.45, 0.72, 0.52));
+            float diff = clamp(dot(normalize(vNormal), lightDir), 0.0, 1.0);
+            float snowLine = smoothstep(0.38, 0.92, vH) * (0.35 + 0.65 * diff);
 
-            float shimmer = 0.5 + 0.5 * sin(vPos.x * 0.12 + uTime * 0.25);
-            vec3 auroraKiss = mix(vec3(0.08, 0.36, 0.34), vec3(0.24, 0.16, 0.44), shimmer);
-            col += auroraKiss * pow(vH, 2.3) * 0.28;
+            vec3 col = mix(uDark, uSnow, snowLine * 0.72);
 
-            float mist = smoothstep(0.24, 0.0, vH);
-            col = mix(col, vec3(0.014, 0.036, 0.086), mist * 0.78);
+            // Delicate silver-blue moonlit crest rim
+            float rim = smoothstep(0.84, 0.99, vH) * (0.4 + 0.6 * diff);
+            col += vec3(0.06, 0.095, 0.14) * rim * (1.0 - uMist * 0.45);
+
+            // Atmospheric perspective haze: farther layers shift paler & cooler blue
+            vec3 horizonBlue = vec3(0.022, 0.044, 0.088);
+            col = mix(col, horizonBlue, uMist * 0.55);
+            float baseMist = smoothstep(0.28, 0.0, vH);
+            col = mix(col, vec3(0.014, 0.030, 0.064), baseMist * 0.85);
+
             gl_FragColor = vec4(col, 1.0);
           }
         `,
       });
-      return { mesh: new THREE.Mesh(geo, mat), mat };
+      return new THREE.Mesh(geo, mat);
     }
 
-    const farMountains = createMountainRange({
-      radius: 58, zOffset: -42, maxHeight: 5.0, segments: 180, seedOffset: 1.3, tint: 0x355884,
-    });
-    const nearMountains = createMountainRange({
-      radius: 50, zOffset: -30, maxHeight: 3.2, segments: 160, seedOffset: 4.8, tint: 0x244269,
-    });
-    scene.add(farMountains.mesh, nearMountains.mesh);
+    // 4 layered ranges from far atmospheric pale blue to near crisp midnight slate
+    scene.add(
+      createAlpineRange({ width: 155, zBase: -64, maxH: 7.4, segX: 160, seedVal: 0.7, darkCol: 0x10213d, snowCol: 0x26446e, mistFactor: 0.82, valleyStrength: 0.25 }),
+      createAlpineRange({ width: 138, zBase: -49, maxH: 5.6, segX: 170, seedVal: 2.9, darkCol: 0x0b1830, snowCol: 0x233f68, mistFactor: 0.56, valleyStrength: 0.42 }),
+      createAlpineRange({ width: 122, zBase: -36, maxH: 3.9, segX: 170, seedVal: 5.4, darkCol: 0x071124, snowCol: 0x1f395e, mistFactor: 0.30, valleyStrength: 0.56 }),
+      createAlpineRange({ width: 108, zBase: -26, maxH: 2.3, segX: 150, seedVal: 8.1, darkCol: 0x040b18, snowCol: 0x1a3152, mistFactor: 0.10, valleyStrength: 0.68 })
+    );
 
     // =========================================================================
-    // 3. FROZEN REFLECTIVE LAKE (TRANSLUCENT DARK WINTER ICE + MIRROR GROUP)
+    // 4. FROSTED FROZEN LAKE SURFACE + BLURRED, FADING MIRRORED REFLECTION
     // =========================================================================
     const lakeMat = new THREE.ShaderMaterial({
       transparent: true,
@@ -789,204 +862,740 @@
 
         void main() {
           float dist = length(vWorldPos.xz);
-          float iceGrain = noise(vWorldPos.xz * 1.4) * 0.55 + noise(vWorldPos.xz * 4.8) * 0.30 + noise(vWorldPos.xz * 14.0) * 0.15;
-          float crack = smoothstep(0.47, 0.50, abs(noise(vWorldPos.xz * 0.52 + vec2(iceGrain * 0.45)) - 0.5));
-          float microSparkle = pow(noise(vWorldPos.xz * 11.0 + uTime * 0.08), 9.0);
+          // Delicate frosted ice micro-grain (subtle brushed matte texture)
+          float frost = noise(vWorldPos.xz * 1.8) * 0.50
+                      + noise(vWorldPos.xz * 6.5) * 0.32
+                      + noise(vWorldPos.xz * 22.0) * 0.18;
+          float hairline = smoothstep(0.485, 0.50, abs(noise(vWorldPos.xz * 0.42 + vec2(frost * 0.35)) - 0.5));
 
-          vec3 baseIce = vec3(0.008, 0.022, 0.056);
-          float auraWave = 0.5 + 0.5 * sin(vWorldPos.x * 0.16 + uTime * 0.22 + iceGrain * 1.8);
-          vec3 auraRefl = mix(vec3(0.04, 0.28, 0.25), vec3(0.16, 0.11, 0.36), auraWave);
-          float auraMask = smoothstep(4.5, 25.0, dist) * smoothstep(55.0, 18.0, dist);
+          vec3 iceBase = vec3(0.005, 0.012, 0.029);
+          // Subtle faint aurora reflection toward horizon
+          float aw = 0.5 + 0.5 * sin(vWorldPos.x * 0.14 + uTime * 0.15 + frost * 1.4);
+          vec3 auraTint = mix(vec3(0.015, 0.068, 0.062), vec3(0.038, 0.032, 0.078), aw);
+          float auraZone = smoothstep(5.0, 26.0, dist) * smoothstep(56.0, 18.0, dist);
 
-          // Restrained soft silver-blue light pool under the tree
-          float pool = exp(-dist * dist * 0.042) * uTreeGlow;
-          float outerPool = exp(-dist * dist * 0.011) * uTreeGlow * 0.22;
+          // Restrained soft silver-blue glow pool right beneath tree (below bloom blowout)
+          float pool = exp(-dist * dist * 0.055) * uTreeGlow;
+          float outerPool = exp(-dist * dist * 0.012) * uTreeGlow * 0.25;
 
-          vec3 col = baseIce;
-          col += auraRefl * auraMask * (0.24 + 0.18 * iceGrain);
-          col += vec3(0.36, 0.58, 0.88) * (pool * 0.34 + outerPool * 0.24);
-          col += vec3(0.48, 0.72, 0.96) * (1.0 - crack) * 0.045 * exp(-dist * 0.045);
-          col += vec3(0.82, 0.94, 1.0) * microSparkle * 0.32 * exp(-dist * 0.06);
+          vec3 col = iceBase;
+          col += vec3(0.010, 0.019, 0.036) * frost;
+          col += auraTint * auraZone * (0.45 + 0.55 * frost);
+          col += vec3(0.11, 0.17, 0.26) * (pool * 0.58 + outerPool * 0.36);
+          col += vec3(0.14, 0.21, 0.30) * (1.0 - hairline) * 0.08 * exp(-dist * 0.055);
 
-          float edgeFog = smoothstep(50.0, 18.0, dist);
-          col = mix(vec3(0.010, 0.022, 0.056), col, edgeFog);
+          float edgeFog = smoothstep(54.0, 18.0, dist);
+          col = mix(vec3(0.010, 0.022, 0.048), col, edgeFog);
 
-          float alpha = mix(0.64, 0.96, smoothstep(2.5, 19.0, dist));
+          // Frosted translucency near center allows blurred reflection beneath to glow softly through
+          float alpha = mix(0.68, 0.97, smoothstep(2.0, 16.0, dist));
           gl_FragColor = vec4(col, alpha);
         }
       `,
     });
-    const lakeMesh = new THREE.Mesh(new THREE.CircleGeometry(74, 96), lakeMat);
+    const lakeMesh = new THREE.Mesh(new THREE.CircleGeometry(78, 96), lakeMat);
     lakeMesh.rotation.x = -Math.PI / 2;
     lakeMesh.position.y = 0.0;
     lakeMesh.renderOrder = 2;
     scene.add(lakeMesh);
 
     // =========================================================================
-    // 4. TREE CONTAINER & MIRRORED REFLECTION CONTAINER
+    // 5. TREE & REFLECTION GROUPS + SPIRAL HELIX GEOMETRY
     // =========================================================================
     const treeGroup = new THREE.Group();
     scene.add(treeGroup);
 
     const reflectionGroup = new THREE.Group();
-    reflectionGroup.scale.set(1, -0.72, 1);
-    reflectionGroup.position.y = -0.04;
+    reflectionGroup.scale.set(1, -0.82, 1);
+    reflectionGroup.position.y = -0.05;
     scene.add(reflectionGroup);
 
-    const TREE_BASE_Y = 0.55;
-    const TREE_HEIGHT = 10.1;
-    const TREE_TOP_Y = TREE_BASE_Y + TREE_HEIGHT; // 10.65
-    const TREE_MAX_R = 3.55;
+    const TREE_BASE_Y = 0.50;
+    const TREE_HEIGHT = 10.2;
+    const TREE_TOP_Y = TREE_BASE_Y + TREE_HEIGHT; // 10.70
+    const TREE_MAX_R = 3.45;
     const SPIRAL_TURNS = 6.5;
 
-    function spiralPoint(u, out = new THREE.Vector3()) {
+    function spiralPoint(u, out = new THREE.Vector3(), phaseOffset = 0, radiusScale = 1.0) {
       const t = clamp01(u);
-      const r = TREE_MAX_R * Math.pow(Math.max(0.008, 1 - t), 0.92);
+      const r = TREE_MAX_R * radiusScale * Math.pow(Math.max(0.006, 1.0 - t), 0.93);
       const y = TREE_BASE_Y + t * TREE_HEIGHT;
-      const theta = t * SPIRAL_TURNS * Math.PI * 2;
-      return out.set(Math.cos(theta) * r, y, Math.sin(theta) * r);
+      const th = t * SPIRAL_TURNS * Math.PI * 2 + phaseOffset;
+      return out.set(Math.cos(th) * r, y, Math.sin(th) * r);
     }
 
+    // 2–4s graceful silver star flight path from left edge to base of spiral
     const entryCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-18.5, 6.6, 2.8),
-      new THREE.Vector3(-10.8, 5.0, 5.2),
-      new THREE.Vector3(-4.0, 2.3, 5.4),
-      new THREE.Vector3(1.5, 0.95, 3.3),
+      new THREE.Vector3(-19.5, 6.2, 2.4),
+      new THREE.Vector3(-11.4, 4.7, 4.8),
+      new THREE.Vector3(-4.2, 2.1, 5.1),
+      new THREE.Vector3(1.5, 0.85, 3.1),
       new THREE.Vector3(TREE_MAX_R, TREE_BASE_Y, 0.0),
     ]);
 
     function getStarPositionAt(t, out = new THREE.Vector3()) {
-      if (t <= 2.0) {
-        const u = easeInOutCubic(t / 2.0);
+      if (t < 2.0) {
+        return out.set(-22.0, 6.6, 2.0);
+      }
+      if (t <= 4.0) {
+        const u = easeInOutCubic((t - 2.0) / 2.0);
         entryCurve.getPoint(u, out);
         return out;
       }
-      if (t <= 5.0) {
-        const u = easeInOutCubic((t - 2.0) / 3.0);
-        return spiralPoint(u, out);
+      if (t <= 8.0) {
+        const u = easeInOutCubic((t - 4.0) / 4.0);
+        return spiralPoint(u, out, 0, 1.0);
       }
-      const settle = smoothstep(5.0, 5.8, t);
-      const bob = Math.sin((t - 5.0) * 1.9) * 0.045 * (1.0 - smoothstep(9.5, 10.5, t) * 0.5);
-      return out.set(0, TREE_TOP_Y + 0.16 * settle + bob, 0);
+      // 8s+: gently hover at apex; locks cleanly into place at 10s
+      const settle = smoothstep(8.0, 10.2, t);
+      const hover = Math.sin((t - 8.0) * 1.4) * 0.035 * (1.0 - settle * 0.55);
+      return out.set(0, TREE_TOP_Y + 0.18 + hover, 0);
     }
 
     // =========================================================================
-    // 5. PERSISTENT SPIRAL WHITE LIGHT RIBBONS (DRAWN 2–5s)
+    // 6. 3 ULTRA-FINE (1px FEEL) SILVER SPIRAL LIGHT RIBBONS WITH FLOWING HIGHLIGHTS
     // =========================================================================
-    const SPIRAL_SAMPLES = 420;
-    const primarySpiralPts = [];
-    const secondarySpiralPts = [];
-    for (let i = 0; i <= SPIRAL_SAMPLES; i++) {
-      const u = i / SPIRAL_SAMPLES;
-      primarySpiralPts.push(spiralPoint(u, new THREE.Vector3()));
+    const ribbonSpecs = [
+      { radius: 0.0095, phase: 0.00, rScale: 1.00, delay: 0.00, opacity: 0.68, refl: true },
+      { radius: 0.0068, phase: 2.09, rScale: 0.96, delay: 0.04, opacity: 0.46, refl: false },
+      { radius: 0.0055, phase: 4.18, rScale: 1.03, delay: 0.08, opacity: 0.34, refl: false },
+    ];
 
-      const r2 = (TREE_MAX_R + 0.12) * Math.pow(Math.max(0.008, 1 - u), 0.92);
-      const th2 = u * SPIRAL_TURNS * Math.PI * 2 + 0.42;
-      secondarySpiralPts.push(new THREE.Vector3(
-        Math.cos(th2) * r2,
-        TREE_BASE_Y + u * TREE_HEIGHT + 0.08 * Math.sin(u * 28.0),
-        Math.sin(th2) * r2
-      ));
-    }
+    const ribbonMats = [];
+    for (const spec of ribbonSpecs) {
+      const pts = [];
+      for (let i = 0; i <= 420; i++) {
+        pts.push(spiralPoint(i / 420, new THREE.Vector3(), spec.phase, spec.rScale));
+      }
+      const tubeGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 420, spec.radius, 6, false);
 
-    const primaryCurve = new THREE.CatmullRomCurve3(primarySpiralPts);
-    const secondaryCurve = new THREE.CatmullRomCurve3(secondarySpiralPts);
-
-    const primaryTubeGeo = new THREE.TubeGeometry(primaryCurve, 440, 0.030, 8, false);
-    const secondaryTubeGeo = new THREE.TubeGeometry(secondaryCurve, 440, 0.014, 6, false);
-
-    function createSpiralMat(isReflection = false, isSecondary = false) {
-      return new THREE.ShaderMaterial({
+      const makeMat = (isRefl) => new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
         uniforms: {
           uTime: { value: 0 },
           uProgress: { value: 0 },
-          uFade: { value: 1.0 },
-          uOpacity: { value: isReflection ? (isSecondary ? 0.10 : 0.18) : (isSecondary ? 0.36 : 0.72) },
+          uOpacity: { value: isRefl ? spec.opacity * 0.18 : spec.opacity },
         },
         vertexShader: `
           varying vec2 vUv;
+          varying float vY;
           void main() {
             vUv = uv;
+            vY = position.y;
             gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
           }
         `,
         fragmentShader: `
           uniform float uTime;
           uniform float uProgress;
-          uniform float uFade;
           uniform float uOpacity;
           varying vec2 vUv;
+          varying float vY;
           void main() {
             if (vUv.x > uProgress) discard;
-            float headGlow = smoothstep(uProgress - 0.06, uProgress, vUv.x) * step(uProgress, 0.995);
-            float pulse = 0.68 + 0.32 * sin(vUv.x * 46.0 - uTime * 3.2);
+            // Flowing specular highlights gliding along the silk filament
+            float flow1 = pow(0.5 + 0.5 * sin(vUv.x * 26.0 - uTime * 2.4), 8.0);
+            float flow2 = pow(0.5 + 0.5 * sin(vUv.x * 13.0 - uTime * 1.3 + 2.1), 6.0);
+            float head = smoothstep(uProgress - 0.05, uProgress, vUv.x) * step(uProgress, 0.996);
             float taper = smoothstep(0.0, 0.03, vUv.x) * smoothstep(1.0, 0.94, vUv.x);
-            vec3 iceWhite = vec3(0.84, 0.93, 1.0);
-            vec3 cyanHint = vec3(0.46, 0.78, 1.0);
-            vec3 col = mix(cyanHint, iceWhite, 0.66 + 0.34 * pulse);
-            col += vec3(0.42, 0.54, 0.70) * headGlow * 1.1;
-            float alpha = uOpacity * uFade * (0.65 + 0.35 * pulse) * max(taper, 0.32);
-            gl_FragColor = vec4(col * (0.88 + headGlow * 0.85), alpha);
+
+            vec3 silver  = vec3(0.91, 0.93, 0.96); // #E8EEF5
+            vec3 iceBlue = vec3(0.62, 0.79, 1.00); // #9FC9FF
+            vec3 col = mix(iceBlue, silver, 0.62 + 0.38 * flow1);
+
+            float lum = 0.24 + flow1 * 0.78 + flow2 * 0.36 + head * 1.15;
+            float alpha = uOpacity * max(taper, 0.25) * (0.45 + 0.55 * clamp(flow1 + flow2 + head, 0.0, 1.0));
+            ${isRefl ? 'alpha *= exp(-max(vY, 0.0) * 0.22);' : ''}
+            gl_FragColor = vec4(col * lum, alpha);
+          }
+        `,
+      });
+
+      const mat = makeMat(false);
+      const mesh = new THREE.Mesh(tubeGeo, mat);
+      treeGroup.add(mesh);
+      ribbonMats.push({ mat, mesh, delay: spec.delay });
+
+      if (spec.refl) {
+        const rMat = makeMat(true);
+        const rMesh = new THREE.Mesh(tubeGeo, rMat);
+        rMesh.renderOrder = 0;
+        reflectionGroup.add(rMesh);
+        ribbonMats.push({ mat: rMat, mesh: rMesh, delay: spec.delay });
+      }
+    }
+
+    // =========================================================================
+    // 7. 52,000 ULTRA-FINE CONICAL-SPIRAL TREE PARTICLES (22,000 ON MOBILE)
+    //    4–8s stardust convergence from surrounding air + independent sin(time+seed) twinkle
+    // =========================================================================
+    const TREE_COUNT = isMobile ? 22000 : 52000;
+    const REFL_COUNT = isMobile ? 3500 : 7500;
+
+    const pTarget = new Float32Array(TREE_COUNT * 3);
+    const pOrigin = new Float32Array(TREE_COUNT * 3);
+    const pColor = new Float32Array(TREE_COUNT * 3);
+    const pSize = new Float32Array(TREE_COUNT);
+    const pSeed = new Float32Array(TREE_COUNT);
+    const pStartT = new Float32Array(TREE_COUNT);
+
+    const rTarget = new Float32Array(REFL_COUNT * 3);
+    const rOrigin = new Float32Array(REFL_COUNT * 3);
+    const rColor = new Float32Array(REFL_COUNT * 3);
+    const rSize = new Float32Array(REFL_COUNT);
+    const rSeed = new Float32Array(REFL_COUNT);
+    const rStartT = new Float32Array(REFL_COUNT);
+
+    for (let i = 0; i < TREE_COUNT; i++) {
+      // Conical distribution biased gently toward fuller lower body
+      const h = 1.0 - Math.pow(rand(), 0.56); // 0..1 bottom to top
+      const y = TREE_BASE_Y + h * (TREE_HEIGHT - 0.08);
+
+      // Subtle layered conical silhouette with soft spiral density modulation
+      const maxR = TREE_MAX_R * Math.pow(Math.max(0.004, 1.0 - h), 0.92);
+
+      // Denser near central axis, progressively sparser at outer edge for lush volumetric cone
+      const radialNorm = Math.pow(rand(), 1.08) * 0.96 + 0.04; // smooth core-to-edge falloff without rod artifact
+      const armIndex = i % 3;
+      const spiralBaseAngle = h * SPIRAL_TURNS * Math.PI * 2 + (armIndex * Math.PI * 2) / 3;
+      // Blend spiral structure with delicate volumetric scatter
+      const angleSpread = (rand() - 0.5) * (0.85 + radialNorm * 3.8);
+      const theta = spiralBaseAngle + angleSpread;
+
+      // Subtle downward bough feathering near outer perimeter
+      const tierBreath = 0.90 + 0.12 * Math.sin(h * Math.PI * 9.0);
+      const r = maxR * radialNorm * tierBreath;
+      const droop = -0.10 * (1.0 - h) * Math.max(0, radialNorm - 0.65);
+
+      const tx = Math.cos(theta) * r;
+      const ty = y + droop;
+      const tz = Math.sin(theta) * r;
+
+      pTarget[i * 3] = tx;
+      pTarget[i * 3 + 1] = ty;
+      pTarget[i * 3 + 2] = tz;
+
+      // Origin scattered outward like floating winter stardust before converging (4-8s)
+      const oAngle = theta + (rand() - 0.5) * 1.9;
+      const oDist = r + 3.2 + Math.pow(rand(), 1.2) * 11.5;
+      pOrigin[i * 3] = Math.cos(oAngle) * oDist;
+      pOrigin[i * 3 + 1] = ty + (rand() - 0.42) * 4.8;
+      pOrigin[i * 3 + 2] = Math.sin(oAngle) * oDist;
+
+      // Restrained cold palette: #E8EEF5 silver-white + #9FC9FF ice-blue + tiny whisper of champagne
+      const cRoll = rand();
+      let cr, cg, cb;
+      if (cRoll < 0.60) {
+        cr = 0.91; cg = 0.933; cb = 0.961; // #E8EEF5
+      } else if (cRoll < 0.93) {
+        cr = 0.624; cg = 0.788; cb = 1.000; // #9FC9FF
+      } else {
+        cr = 0.914; cg = 0.788; cb = 0.545; // #E9C98B subtle champagne stardust kiss
+      }
+      pColor[i * 3] = cr;
+      pColor[i * 3 + 1] = cg;
+      pColor[i * 3 + 2] = cb;
+
+      // Ultra-fine 0.5 - 1.5 px scale
+      pSize[i] = 0.55 + Math.pow(rand(), 2.6) * 0.95;
+      pSeed[i] = rand() * 100.0;
+
+      // Converge progressively bottom-to-top alongside the ascending star (4.0s -> 7.6s)
+      pStartT[i] = 4.0 + h * 3.15 + rand() * 0.48;
+
+      if (i < REFL_COUNT) {
+        rTarget[i * 3] = tx; rTarget[i * 3 + 1] = ty; rTarget[i * 3 + 2] = tz;
+        rOrigin[i * 3] = pOrigin[i * 3]; rOrigin[i * 3 + 1] = pOrigin[i * 3 + 1]; rOrigin[i * 3 + 2] = pOrigin[i * 3 + 2];
+        rColor[i * 3] = cr; rColor[i * 3 + 1] = cg; rColor[i * 3 + 2] = cb;
+        // Larger soft blurred reflection points
+        rSize[i] = pSize[i] * 3.4;
+        rSeed[i] = pSeed[i];
+        rStartT[i] = pStartT[i];
+      }
+    }
+
+    function createStardustTree(target, origin, col, size, seedArr, startT, isReflection) {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(target, 3));
+      geo.setAttribute('aOrigin', new THREE.BufferAttribute(origin, 3));
+      geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+      geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
+      geo.setAttribute('aSeed', new THREE.BufferAttribute(seedArr, 1));
+      geo.setAttribute('aStartT', new THREE.BufferAttribute(startT, 1));
+
+      const mat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: {
+          uTime: { value: 0 },
+          uPixelRatio: { value: dpr },
+          uBaseAlpha: { value: isReflection ? 0.068 : (isMobile ? 0.40 : 0.28) },
+          uSizeFactor: { value: isReflection ? 50.0 : 33.0 },
+        },
+        vertexShader: `
+          attribute vec3 aOrigin;
+          attribute vec3 aColor;
+          attribute float aSize;
+          attribute float aSeed;
+          attribute float aStartT;
+          uniform float uTime;
+          uniform float uPixelRatio;
+          uniform float uSizeFactor;
+          varying vec3 vColor;
+          varying float vAlpha;
+          varying float vHeightFade;
+          void main() {
+            float dt = uTime - aStartT;
+            float p = clamp(dt / 1.45, 0.0, 1.0);
+            // Smooth cubic convergence from surrounding stardust into tree volume
+            float ease = 1.0 - pow(1.0 - p, 3.0);
+
+            // Slight orbital swirl during convergence
+            float swirl = (1.0 - ease) * 1.15;
+            float cs = cos(swirl), sn = sin(swirl);
+            vec3 basePos = mix(aOrigin, position, ease);
+            vec3 pos = vec3(
+              basePos.x * cs - basePos.z * sn,
+              basePos.y + sin(uTime * 0.9 + aSeed) * 0.015 * ease,
+              basePos.x * sn + basePos.z * cs
+            );
+
+            // Fade in gently as dust starts drifting inward
+            float appear = smoothstep(0.0, 0.25, p);
+
+            // Independent per-particle twinkle using sin(time + seed)
+            float spd = 1.3 + mod(aSeed, 2.2);
+            float twinkle = 0.42 + 0.58 * (0.5 + 0.5 * sin(uTime * spd + aSeed));
+            float rareGlint = pow(max(0.0, sin(uTime * (0.9 + mod(aSeed, 1.5)) + aSeed * 2.7)), 22.0);
+            float arriveFlash = exp(-pow((p - 0.88) * 6.0, 2.0)) * 0.45 * step(0.01, p);
+
+            vColor = aColor * (0.48 + 0.52 * twinkle + rareGlint * 1.85 + arriveFlash);
+            vAlpha = appear * (0.35 + 0.65 * twinkle + rareGlint * 0.75);
+            vHeightFade = exp(-max(position.y, 0.0) * 0.24);
+
+            vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+            gl_Position = projectionMatrix * mv;
+            float pt = aSize * uPixelRatio * (uSizeFactor / max(-mv.z, 1.0)) * (1.0 + rareGlint * 0.55);
+            gl_PointSize = clamp(pt, 0.65 * uPixelRatio, ${isReflection ? '9.0' : '4.2'} * uPixelRatio);
+          }
+        `,
+        fragmentShader: `
+          uniform float uBaseAlpha;
+          varying vec3 vColor;
+          varying float vAlpha;
+          varying float vHeightFade;
+          void main() {
+            if (vAlpha <= 0.003) discard;
+            float d = length(gl_PointCoord - 0.5);
+            if (d > 0.5) discard;
+            ${isReflection
+              ? `float g = exp(-d * d * 7.5);
+                 float a = g * vAlpha * uBaseAlpha * vHeightFade;
+                 gl_FragColor = vec4(vColor * g * 0.36, clamp(a, 0.0, 1.0));`
+              : `float g = exp(-d * d * 28.0);
+                 float a = g * vAlpha * uBaseAlpha;
+                 gl_FragColor = vec4(vColor * g * 0.66, clamp(a, 0.0, 1.0));`
+            }
+          }
+        `,
+      });
+      const pts = new THREE.Points(geo, mat);
+      pts.frustumCulled = false;
+      pts.renderOrder = isReflection ? 0 : 1;
+      return { pts, mat };
+    }
+
+    const treeDust = createStardustTree(pTarget, pOrigin, pColor, pSize, pSeed, pStartT, false);
+    const reflDust = createStardustTree(rTarget, rOrigin, rColor, rSize, rSeed, rStartT, true);
+    treeGroup.add(treeDust.pts);
+    reflectionGroup.add(reflDust.pts);
+
+    // =========================================================================
+    // 8. 36 DELICATE JEWEL ORNAMENTS (CHAMPAGNE GOLD #E9C98B + BURGUNDY #A8324A)
+    //    Small (<1/20 of tree), organic non-grid placement, metallic + soft halo (8–10s)
+    // =========================================================================
+    const ORNAMENT_TOTAL = 36;
+    const goldOrns = [];
+    const wineOrns = [];
+    const placedPositions = [];
+
+    let attempts = 0;
+    while (placedPositions.length < ORNAMENT_TOTAL && attempts < 1200) {
+      attempts++;
+      const h = 0.08 + Math.pow(rand(), 0.82) * 0.80;
+      const y = TREE_BASE_Y + h * (TREE_HEIGHT - 0.4);
+      const maxR = TREE_MAX_R * Math.pow(Math.max(0.03, 1.0 - h), 0.92);
+      const r = maxR * (0.72 + rand() * 0.28);
+      const th = rand() * Math.PI * 2;
+      const candidate = new THREE.Vector3(Math.cos(th) * r, y, Math.sin(th) * r);
+
+      // Organic Poisson-like spacing so baubles never clump or look mechanically aligned
+      const minSpacing = 0.78 * (1.0 - h * 0.42);
+      let tooClose = false;
+      for (const prev of placedPositions) {
+        if (prev.distanceTo(candidate) < minSpacing) { tooClose = true; break; }
+      }
+      if (tooClose) continue;
+      placedPositions.push(candidate);
+
+      const isWine = placedPositions.length % 4 === 0; // ~25% wine burgundy, ~75% champagne gold
+      const item = {
+        pos: candidate,
+        scale: 0.78 + rand() * 0.44,
+        reveal: 8.0 + h * 1.65 + rand() * 0.22,
+        phase: rand() * Math.PI * 2,
+      };
+      if (isWine) wineOrns.push(item);
+      else goldOrns.push(item);
+    }
+
+    const ornamentGeo = new THREE.SphereGeometry(0.068, 20, 18); // delicate luxury pin-size
+    const champagneMat = new THREE.MeshStandardMaterial({
+      color: 0xE9C98B,
+      emissive: 0xC99E4E,
+      emissiveIntensity: 0.82,
+      metalness: 0.92,
+      roughness: 0.14,
+      envMapIntensity: 1.5,
+    });
+    const burgundyMat = new THREE.MeshStandardMaterial({
+      color: 0xA8324A,
+      emissive: 0x801C32,
+      emissiveIntensity: 0.88,
+      metalness: 0.76,
+      roughness: 0.18,
+      envMapIntensity: 1.3,
+    });
+
+    const goldInst = new THREE.InstancedMesh(ornamentGeo, champagneMat, goldOrns.length);
+    const wineInst = new THREE.InstancedMesh(ornamentGeo, burgundyMat, wineOrns.length);
+    goldInst.renderOrder = 3;
+    wineInst.renderOrder = 3;
+    treeGroup.add(goldInst, wineInst);
+
+    // Subtle soft halos + ignition sparkle flash on each ornament
+    const allOrns = [
+      ...goldOrns.map((o) => ({ ...o, color: new THREE.Color(0xE9C98B) })),
+      ...wineOrns.map((o) => ({ ...o, color: new THREE.Color(0xA8324A) })),
+    ];
+    const ohPos = new Float32Array(allOrns.length * 3);
+    const ohCol = new Float32Array(allOrns.length * 3);
+    const ohRev = new Float32Array(allOrns.length);
+    const ohPhase = new Float32Array(allOrns.length);
+    for (let i = 0; i < allOrns.length; i++) {
+      ohPos[i * 3] = allOrns[i].pos.x;
+      ohPos[i * 3 + 1] = allOrns[i].pos.y;
+      ohPos[i * 3 + 2] = allOrns[i].pos.z;
+      ohCol[i * 3] = allOrns[i].color.r;
+      ohCol[i * 3 + 1] = allOrns[i].color.g;
+      ohCol[i * 3 + 2] = allOrns[i].color.b;
+      ohRev[i] = allOrns[i].reveal;
+      ohPhase[i] = allOrns[i].phase;
+    }
+    const ohGeo = new THREE.BufferGeometry();
+    ohGeo.setAttribute('position', new THREE.BufferAttribute(ohPos, 3));
+    ohGeo.setAttribute('aCol', new THREE.BufferAttribute(ohCol, 3));
+    ohGeo.setAttribute('aRev', new THREE.BufferAttribute(ohRev, 1));
+    ohGeo.setAttribute('aPhase', new THREE.BufferAttribute(ohPhase, 1));
+
+    function createOrnHaloMat(isRefl) {
+      return new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: { uTime: { value: 0 }, uPixelRatio: { value: dpr } },
+        vertexShader: `
+          attribute vec3 aCol;
+          attribute float aRev;
+          attribute float aPhase;
+          uniform float uTime;
+          uniform float uPixelRatio;
+          varying vec3 vCol;
+          varying float vAlpha;
+          varying float vFlash;
+          varying float vHeightFade;
+          void main() {
+            float appear = smoothstep(aRev, aRev + 0.35, uTime);
+            float flash = exp(-pow((uTime - (aRev + 0.14)) * 5.0, 2.0)) * step(aRev, uTime);
+            float breathe = 0.80 + 0.20 * sin(uTime * 1.8 + aPhase);
+            vCol = mix(aCol, vec3(1.0, 0.97, 0.92), flash * 0.65);
+            vAlpha = appear * (0.42 * breathe + flash * 0.95);
+            vFlash = flash;
+            vHeightFade = exp(-max(position.y, 0.0) * 0.24);
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            gl_Position = projectionMatrix * mv;
+            gl_PointSize = uPixelRatio * (${isRefl ? '220.0' : '155.0'} / max(-mv.z, 1.0)) * appear * (1.0 + flash * 0.9);
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vCol;
+          varying float vAlpha;
+          varying float vFlash;
+          varying float vHeightFade;
+          void main() {
+            if (vAlpha <= 0.004) discard;
+            vec2 p = gl_PointCoord - 0.5;
+            float d = length(p);
+            if (d > 0.5) discard;
+            float soft = exp(-d * d * ${isRefl ? '8.5' : '16.0'});
+            float glint = (exp(-abs(p.x) * 32.0) * exp(-abs(p.y) * 9.0) + exp(-abs(p.y) * 32.0) * exp(-abs(p.x) * 9.0)) * vFlash * 0.7;
+            float e = soft * 0.45 + glint;
+            ${isRefl
+              ? 'gl_FragColor = vec4(vCol * soft * 0.20, clamp(soft * vAlpha * 0.20 * vHeightFade, 0.0, 1.0));'
+              : 'gl_FragColor = vec4(vCol * e * 0.90, clamp(e * vAlpha, 0.0, 1.0));'
+            }
           }
         `,
       });
     }
+    const ornHaloMat = createOrnHaloMat(false);
+    const reflOrnHaloMat = createOrnHaloMat(true);
+    const ornHaloPts = new THREE.Points(ohGeo, ornHaloMat);
+    ornHaloPts.renderOrder = 4;
+    treeGroup.add(ornHaloPts);
+    const reflOrnHaloPts = new THREE.Points(ohGeo, reflOrnHaloMat);
+    reflOrnHaloPts.renderOrder = 0;
+    reflectionGroup.add(reflOrnHaloPts);
 
-    const primarySpiralMat = createSpiralMat(false, false);
-    const secondarySpiralMat = createSpiralMat(false, true);
-    const primarySpiralMesh = new THREE.Mesh(primaryTubeGeo, primarySpiralMat);
-    const secondarySpiralMesh = new THREE.Mesh(secondaryTubeGeo, secondarySpiralMat);
-    treeGroup.add(primarySpiralMesh, secondarySpiralMesh);
-
-    const reflPrimarySpiralMat = createSpiralMat(true, false);
-    const reflPrimarySpiralMesh = new THREE.Mesh(primaryTubeGeo, reflPrimarySpiralMat);
-    reflPrimarySpiralMesh.renderOrder = 0;
-    reflectionGroup.add(reflPrimarySpiralMesh);
-
-    // =========================================================================
-    // 6. FLYING 3D 5-POINTED STAR + COMET TRAIL + CROSS-FLARE HALO
-    // =========================================================================
-    function createFivePointStarGeometry(outerR = 0.42, innerR = 0.175, depth = 0.11) {
-      const shape = new THREE.Shape();
-      for (let i = 0; i < 10; i++) {
-        const r = i % 2 === 0 ? outerR : innerR;
-        const a = (i * Math.PI) / 5 + Math.PI / 2;
-        const x = Math.cos(a) * r;
-        const y = Math.sin(a) * r;
-        if (i === 0) shape.moveTo(x, y);
-        else shape.lineTo(x, y);
+    const dummy = new THREE.Object3D();
+    function updateOrnaments(items, inst, t) {
+      for (let i = 0; i < items.length; i++) {
+        const o = items[i];
+        const p = clamp01((t - o.reveal) / 0.38);
+        const s = p <= 0 ? 0.0001 : o.scale * easeOutBack(p);
+        dummy.position.copy(o.pos);
+        dummy.scale.setScalar(s);
+        dummy.updateMatrix();
+        inst.setMatrixAt(i, dummy.matrix);
       }
-      shape.closePath();
-      const geo = new THREE.ExtrudeGeometry(shape, {
-        depth,
-        bevelEnabled: true,
-        bevelSegments: 3,
-        steps: 1,
-        bevelSize: 0.04,
-        bevelThickness: 0.05,
-      });
-      geo.center();
-      return geo;
+      inst.instanceMatrix.needsUpdate = true;
     }
 
-    const starMeshMat = new THREE.MeshStandardMaterial({
-      color: 0xf4faff,
-      emissive: 0xcbe8ff,
-      emissiveIntensity: 1.45,
-      metalness: 0.86,
-      roughness: 0.14,
-    });
-    const topStarMesh = new THREE.Mesh(createFivePointStarGeometry(), starMeshMat);
-    scene.add(topStarMesh);
+    // =========================================================================
+    // 9. DELICATE 6-POINTED SNOWFLAKE SEQUINS ON THE TREE
+    // =========================================================================
+    function createSnowflakeSequinTex() {
+      const s = 128;
+      const c = document.createElement('canvas');
+      c.width = s; c.height = s;
+      const ctx = c.getContext('2d');
+      ctx.translate(s / 2, s / 2);
 
-    const reflStarSpriteMat = new THREE.ShaderMaterial({
+      const g = ctx.createRadialGradient(0, 0, 1, 0, 0, 48);
+      g.addColorStop(0, 'rgba(232,238,245,0.85)');
+      g.addColorStop(0.28, 'rgba(159,201,255,0.28)');
+      g.addColorStop(1, 'rgba(159,201,255,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(0, 0, 48, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(232,238,245,0.96)';
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 6; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI) / 3);
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -44);
+        ctx.stroke();
+        ctx.lineWidth = 1.6;
+        for (const [yp, len] of [[-17, 11], [-30, 9]]) {
+          ctx.beginPath();
+          ctx.moveTo(0, yp); ctx.lineTo(-len * 0.72, yp - len * 0.72);
+          ctx.moveTo(0, yp); ctx.lineTo(len * 0.72, yp - len * 0.72);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    const SEQUIN_COUNT = 44;
+    const sqPos = new Float32Array(SEQUIN_COUNT * 3);
+    const sqSize = new Float32Array(SEQUIN_COUNT);
+    const sqRev = new Float32Array(SEQUIN_COUNT);
+    const sqPhase = new Float32Array(SEQUIN_COUNT);
+    for (let i = 0; i < SEQUIN_COUNT; i++) {
+      const h = 0.08 + rand() * 0.84;
+      const y = TREE_BASE_Y + h * (TREE_HEIGHT - 0.35);
+      const r = TREE_MAX_R * Math.pow(Math.max(0.03, 1.0 - h), 0.92) * (0.86 + rand() * 0.22);
+      const th = rand() * Math.PI * 2;
+      sqPos[i * 3] = Math.cos(th) * r;
+      sqPos[i * 3 + 1] = y;
+      sqPos[i * 3 + 2] = Math.sin(th) * r;
+      sqSize[i] = 1.45 + rand() * 1.15;
+      sqRev[i] = 8.4 + h * 1.4 + rand() * 0.25;
+      sqPhase[i] = rand() * Math.PI * 2;
+    }
+    const sqGeo = new THREE.BufferGeometry();
+    sqGeo.setAttribute('position', new THREE.BufferAttribute(sqPos, 3));
+    sqGeo.setAttribute('aSize', new THREE.BufferAttribute(sqSize, 1));
+    sqGeo.setAttribute('aRev', new THREE.BufferAttribute(sqRev, 1));
+    sqGeo.setAttribute('aPhase', new THREE.BufferAttribute(sqPhase, 1));
+
+    const sqMat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      uniforms: { uIntensity: { value: 0 } },
+      uniforms: {
+        uTime: { value: 0 },
+        uPixelRatio: { value: dpr },
+        uMap: { value: createSnowflakeSequinTex() },
+      },
+      vertexShader: `
+        attribute float aSize;
+        attribute float aRev;
+        attribute float aPhase;
+        uniform float uTime;
+        uniform float uPixelRatio;
+        varying float vAlpha;
+        varying float vRot;
+        void main() {
+          float ap = smoothstep(aRev, aRev + 0.5, uTime);
+          float tw = 0.55 + 0.45 * sin(uTime * 2.1 + aPhase * 3.0);
+          vAlpha = ap * tw * 0.72;
+          vRot = uTime * 0.22 * (mod(aPhase, 2.0) > 1.0 ? 1.0 : -1.0) + aPhase;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = aSize * ap * uPixelRatio * (115.0 / max(-mv.z, 1.0));
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uMap;
+        varying float vAlpha;
+        varying float vRot;
+        void main() {
+          if (vAlpha <= 0.004) discard;
+          vec2 uv = gl_PointCoord - 0.5;
+          float c = cos(vRot), s = sin(vRot);
+          vec4 tex = texture2D(uMap, vec2(uv.x * c - uv.y * s, uv.x * s + uv.y * c) + 0.5);
+          gl_FragColor = vec4(tex.rgb * 0.78, tex.a * vAlpha);
+        }
+      `,
+    });
+    const sequinPts = new THREE.Points(sqGeo, sqMat);
+    sequinPts.renderOrder = 4;
+    treeGroup.add(sequinPts);
+
+    // =========================================================================
+    // 10. FLYING SILVER STAR + SLENDER COMET TAIL + REFINED 8-RAY STARBURST + APEX WAVE
+    // =========================================================================
+    const starCoreMat = new THREE.MeshStandardMaterial({
+      color: 0xE8EEF5,
+      emissive: 0xC8E0FF,
+      emissiveIntensity: 1.25,
+      metalness: 0.92,
+      roughness: 0.12,
+    });
+    const starCoreMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), starCoreMat);
+    starCoreMesh.scale.set(0.85, 1.35, 0.85);
+    scene.add(starCoreMesh);
+
+    // Refined 4-point primary + 8-point secondary slender starburst rays + soft lens flare
+    const starBurstMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uIntensity: { value: 0 },
+        uBurst: { value: 0 },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          vec4 mv = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+          mv.xy += position.xy;
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform float uIntensity;
+        uniform float uBurst;
+        varying vec2 vUv;
+        void main() {
+          vec2 p = (vUv - 0.5) * 2.0;
+          float r = length(p);
+          if (r > 1.0) discard;
+
+          float breathe = 0.88 + 0.12 * sin(uTime * 1.9);
+
+          // Razor-slender primary horizontal & vertical starburst needles
+          float rayH = exp(-abs(p.y) * 95.0) * exp(-abs(p.x) * 2.1);
+          float rayV = exp(-abs(p.x) * 95.0) * exp(-abs(p.y) * 2.5);
+
+          // Delicate 45-degree secondary needles (8-point star)
+          vec2 p45 = vec2(p.x + p.y, p.y - p.x) * 0.7071;
+          float rayD1 = exp(-abs(p45.y) * 115.0) * exp(-abs(p45.x) * 4.8);
+          float rayD2 = exp(-abs(p45.x) * 115.0) * exp(-abs(p45.y) * 4.8);
+
+          // Subtle soft anamorphic lens streak + tiny core + lens halo ring
+          float anamorphic = exp(-abs(p.y) * 22.0) * exp(-abs(p.x) * 2.6) * 0.20;
+          float core = exp(-r * r * 110.0) * 1.20;
+          float softHalo = exp(-r * r * 10.5) * 0.22;
+          float lensRing = exp(-pow((r - 0.30) * 24.0, 2.0)) * 0.075 * uBurst;
+
+          float energy = (core + softHalo + lensRing + anamorphic * uBurst
+                        + (rayH + rayV) * (0.28 + 1.05 * uBurst)
+                        + (rayD1 + rayD2) * (0.10 + 0.52 * uBurst)) * breathe * uIntensity;
+
+          vec3 col = mix(vec3(0.62, 0.79, 1.00), vec3(0.96, 0.98, 1.00), clamp(core + (rayH + rayV) * 0.8, 0.0, 1.0));
+          float edge = smoothstep(1.0, 0.68, r);
+          gl_FragColor = vec4(col * energy * edge, clamp(energy * edge, 0.0, 1.0));
+        }
+      `,
+    });
+    const starBurstMesh = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 5.2), starBurstMat);
+    starBurstMesh.renderOrder = 5;
+    scene.add(starBurstMesh);
+
+    // Expanding star-apex shockwave ring at 10–12s
+    const apexWaveMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { uR: { value: 0 }, uAlpha: { value: 0 } },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          vec4 mv = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+          mv.xy += position.xy;
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform float uR;
+        uniform float uAlpha;
+        varying vec2 vUv;
+        void main() {
+          if (uAlpha <= 0.004) discard;
+          float r = length(vUv - 0.5) * 2.0;
+          float d = abs(r - uR);
+          float ring = exp(-d * d * 5200.0) * 0.85 + exp(-d * d * 320.0) * 0.16;
+          gl_FragColor = vec4(vec3(0.76, 0.88, 1.0) * ring * uAlpha, clamp(ring * uAlpha, 0.0, 1.0));
+        }
+      `,
+    });
+    const apexWaveMesh = new THREE.Mesh(new THREE.PlaneGeometry(9.0, 9.0), apexWaveMat);
+    apexWaveMesh.position.set(0, TREE_TOP_Y + 0.18, 0);
+    scene.add(apexWaveMesh);
+
+    // Mirrored blurred apex star reflection on frozen lake
+    const reflStarMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { uAlpha: { value: 0 } },
       vertexShader: `
         varying vec2 vUv;
         void main() {
@@ -995,94 +1604,45 @@
         }
       `,
       fragmentShader: `
-        uniform float uIntensity;
+        uniform float uAlpha;
         varying vec2 vUv;
         void main() {
           float d = length(vUv - 0.5);
-          float g = exp(-d * d * 20.0) * uIntensity * 0.34;
-          gl_FragColor = vec4(vec3(0.80, 0.92, 1.0) * g, g);
+          float g = exp(-d * d * 12.0) * uAlpha * 0.16;
+          gl_FragColor = vec4(vec3(0.78, 0.88, 1.0) * g, g);
         }
       `,
     });
-    const reflStarGlow = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), reflStarSpriteMat);
-    reflStarGlow.position.set(0, TREE_TOP_Y + 0.16, 0);
-    reflStarGlow.renderOrder = 0;
-    reflectionGroup.add(reflStarGlow);
+    const reflStarMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 2.8), reflStarMat);
+    reflStarMesh.position.set(0, TREE_TOP_Y + 0.18, 0);
+    reflStarMesh.renderOrder = 0;
+    reflectionGroup.add(reflStarMesh);
 
-    // Cross-shaped Star-Flare Halo (blooms cleanly at 10s+ without clipping top edge)
-    const flareMat = new THREE.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      uniforms: {
-        uTime: { value: 0 },
-        uIntensity: { value: 0 },
-      },
-      vertexShader: `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          vec4 mvCenter = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-          mvCenter.xy += position.xy;
-          gl_Position = projectionMatrix * mvCenter;
-        }
-      `,
-      fragmentShader: `
-        uniform float uTime;
-        uniform float uIntensity;
-        varying vec2 vUv;
-        void main() {
-          vec2 p = (vUv - 0.5) * 2.0;
-          float r = length(p);
-          if (r > 1.0) discard;
-
-          float pulse = 0.92 + 0.08 * sin(uTime * 2.5);
-          float hRay = exp(-abs(p.y) * 34.0) * exp(-abs(p.x) * 2.4);
-          float vRay = exp(-abs(p.x) * 34.0) * exp(-abs(p.y) * 2.8);
-
-          vec2 p45 = vec2(p.x + p.y, p.y - p.x) * 0.7071;
-          float d1 = exp(-abs(p45.y) * 40.0) * exp(-abs(p45.x) * 5.6);
-          float d2 = exp(-abs(p45.x) * 40.0) * exp(-abs(p45.y) * 5.6);
-
-          float core = exp(-r * r * 42.0) * 1.15;
-          float corona = exp(-r * r * 6.5) * 0.30;
-          float ring = exp(-pow((r - 0.25) * 18.0, 2.0)) * 0.12;
-
-          float light = (core + corona + ring + (hRay + vRay) * 1.05 + (d1 + d2) * 0.36) * pulse * uIntensity;
-          vec3 col = mix(vec3(0.64, 0.86, 1.0), vec3(1.0, 1.0, 1.0), clamp(core + (hRay + vRay) * 0.65, 0.0, 1.0));
-          float edge = smoothstep(1.0, 0.62, r);
-          gl_FragColor = vec4(col * light * edge, clamp(light * edge, 0.0, 1.0));
-        }
-      `,
-    });
-    const starFlareMesh = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6), flareMat);
-    scene.add(starFlareMesh);
-
-    // Dynamic Comet Trail Ribbon + Stardust Particles (0–5.5s)
-    const TRAIL_SEGMENTS = 86;
-    const trailVerts = new Float32Array((TRAIL_SEGMENTS + 1) * 2 * 3);
-    const trailUvs = new Float32Array((TRAIL_SEGMENTS + 1) * 2 * 2);
-    const trailIndices = [];
-    for (let i = 0; i <= TRAIL_SEGMENTS; i++) {
-      const u = i / TRAIL_SEGMENTS;
-      trailUvs[i * 4 + 0] = u; trailUvs[i * 4 + 1] = 0;
-      trailUvs[i * 4 + 2] = u; trailUvs[i * 4 + 3] = 1;
-      if (i < TRAIL_SEGMENTS) {
+    // Slender tapering comet light tail (2–8.5s)
+    const TRAIL_SEGS = 92;
+    const tVerts = new Float32Array((TRAIL_SEGS + 1) * 2 * 3);
+    const tUvs = new Float32Array((TRAIL_SEGS + 1) * 2 * 2);
+    const tIdx = [];
+    for (let i = 0; i <= TRAIL_SEGS; i++) {
+      const u = i / TRAIL_SEGS;
+      tUvs[i * 4 + 0] = u; tUvs[i * 4 + 1] = 0;
+      tUvs[i * 4 + 2] = u; tUvs[i * 4 + 3] = 1;
+      if (i < TRAIL_SEGS) {
         const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
-        trailIndices.push(a, b, c, b, d, c);
+        tIdx.push(a, b, c, b, d, c);
       }
     }
     const trailGeo = new THREE.BufferGeometry();
-    trailGeo.setAttribute('position', new THREE.BufferAttribute(trailVerts, 3));
-    trailGeo.setAttribute('uv', new THREE.BufferAttribute(trailUvs, 2));
-    trailGeo.setIndex(trailIndices);
+    trailGeo.setAttribute('position', new THREE.BufferAttribute(tVerts, 3));
+    trailGeo.setAttribute('uv', new THREE.BufferAttribute(tUvs, 2));
+    trailGeo.setIndex(tIdx);
 
     const trailMat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
       side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending,
-      uniforms: { uOpacity: { value: 1.0 } },
+      uniforms: { uOpacity: { value: 0 } },
       vertexShader: `
         varying vec2 vUv;
         void main() {
@@ -1094,11 +1654,11 @@
         uniform float uOpacity;
         varying vec2 vUv;
         void main() {
-          float crossFade = pow(clamp(1.0 - abs(vUv.y - 0.5) * 2.0, 0.0, 1.0), 1.6);
-          float lengthFade = pow(1.0 - vUv.x, 1.85);
-          vec3 col = mix(vec3(0.42, 0.80, 1.0), vec3(1.0, 1.0, 1.0), pow(1.0 - vUv.x, 1.4));
-          float alpha = crossFade * lengthFade * uOpacity;
-          gl_FragColor = vec4(col * (1.05 + (1.0 - vUv.x) * 0.7), alpha);
+          float across = pow(clamp(1.0 - abs(vUv.y - 0.5) * 2.0, 0.0, 1.0), 2.2);
+          float along = pow(1.0 - vUv.x, 2.2);
+          vec3 col = mix(vec3(0.62, 0.79, 1.0), vec3(0.95, 0.97, 1.0), pow(1.0 - vUv.x, 1.5));
+          float a = across * along * uOpacity;
+          gl_FragColor = vec4(col * (0.75 + (1.0 - vUv.x) * 0.75), a);
         }
       `,
     });
@@ -1106,23 +1666,24 @@
     trailMesh.frustumCulled = false;
     scene.add(trailMesh);
 
-    const COMET_DUST = 520;
-    const cometDustPos = new Float32Array(COMET_DUST * 3);
-    const cometDustAlpha = new Float32Array(COMET_DUST);
-    const cometDustSize = new Float32Array(COMET_DUST);
-    const cometOffsets = new Float32Array(COMET_DUST * 4);
-    for (let i = 0; i < COMET_DUST; i++) {
-      cometOffsets[i * 4 + 0] = (rand() - 0.5) * 0.55;
-      cometOffsets[i * 4 + 1] = (rand() - 0.5) * 0.55;
-      cometOffsets[i * 4 + 2] = (rand() - 0.5) * 0.55;
-      cometOffsets[i * 4 + 3] = Math.pow(rand(), 1.45) * 1.35;
-      cometDustSize[i] = 0.7 + rand() * 1.9;
+    // Fine comet trail sparkle dust
+    const COMET_SPARKS = 420;
+    const csPos = new Float32Array(COMET_SPARKS * 3);
+    const csAlpha = new Float32Array(COMET_SPARKS);
+    const csSize = new Float32Array(COMET_SPARKS);
+    const csOff = new Float32Array(COMET_SPARKS * 4);
+    for (let i = 0; i < COMET_SPARKS; i++) {
+      csOff[i * 4 + 0] = (rand() - 0.5) * 0.42;
+      csOff[i * 4 + 1] = (rand() - 0.5) * 0.42;
+      csOff[i * 4 + 2] = (rand() - 0.5) * 0.42;
+      csOff[i * 4 + 3] = Math.pow(rand(), 1.5) * 1.45;
+      csSize[i] = 0.5 + rand() * 1.25;
     }
-    const cometDustGeo = new THREE.BufferGeometry();
-    cometDustGeo.setAttribute('position', new THREE.BufferAttribute(cometDustPos, 3));
-    cometDustGeo.setAttribute('aAlpha', new THREE.BufferAttribute(cometDustAlpha, 1));
-    cometDustGeo.setAttribute('aSize', new THREE.BufferAttribute(cometDustSize, 1));
-    const cometDustMat = new THREE.ShaderMaterial({
+    const csGeo = new THREE.BufferGeometry();
+    csGeo.setAttribute('position', new THREE.BufferAttribute(csPos, 3));
+    csGeo.setAttribute('aAlpha', new THREE.BufferAttribute(csAlpha, 1));
+    csGeo.setAttribute('aSize', new THREE.BufferAttribute(csSize, 1));
+    const csMat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
@@ -1136,447 +1697,98 @@
           vAlpha = aAlpha;
           vec4 mv = modelViewMatrix * vec4(position, 1.0);
           gl_Position = projectionMatrix * mv;
-          gl_PointSize = aSize * uPixelRatio * (90.0 / max(-mv.z, 1.0));
+          gl_PointSize = aSize * uPixelRatio * (52.0 / max(-mv.z, 1.0));
         }
       `,
       fragmentShader: `
         varying float vAlpha;
         void main() {
-          if (vAlpha <= 0.005) discard;
+          if (vAlpha <= 0.004) discard;
           float d = length(gl_PointCoord - 0.5);
           if (d > 0.5) discard;
-          float g = exp(-d * d * 24.0);
-          gl_FragColor = vec4(vec3(0.84, 0.94, 1.0) * g * 1.15, g * vAlpha);
+          float g = exp(-d * d * 28.0);
+          gl_FragColor = vec4(vec3(0.88, 0.94, 1.0) * g * 0.85, g * vAlpha);
         }
       `,
     });
-    const cometDustPoints = new THREE.Points(cometDustGeo, cometDustMat);
-    cometDustPoints.frustumCulled = false;
-    scene.add(cometDustPoints);
+    const cometSparks = new THREE.Points(csGeo, csMat);
+    cometSparks.frustumCulled = false;
+    scene.add(cometSparks);
 
-    const tmpP0 = new THREE.Vector3();
-    const tmpP1 = new THREE.Vector3();
-    const tmpDir = new THREE.Vector3();
-    const tmpToCam = new THREE.Vector3();
-    const tmpSide = new THREE.Vector3();
+    const vP0 = new THREE.Vector3();
+    const vP1 = new THREE.Vector3();
+    const vDir = new THREE.Vector3();
+    const vCam = new THREE.Vector3();
+    const vSide = new THREE.Vector3();
 
-    function updateCometTrail(t) {
-      const trailFade = 1.0 - smoothstep(4.85, 5.85, t);
-      trailMat.uniforms.uOpacity.value = trailFade;
-      trailMesh.visible = trailFade > 0.004 && t > 0.01;
-      cometDustPoints.visible = trailFade > 0.004 && t > 0.01;
+    function updateComet(t) {
+      const enterVis = smoothstep(2.0, 2.18, t);
+      const fadeOut = 1.0 - smoothstep(7.85, 8.85, t);
+      const vis = enterVis * fadeOut;
+      trailMat.uniforms.uOpacity.value = vis;
+      trailMesh.visible = vis > 0.004;
+      cometSparks.visible = vis > 0.004;
       if (!trailMesh.visible) return;
 
-      const trailSpan = t < 2.0 ? 0.92 : 0.62;
+      const span = t < 4.0 ? 1.05 : 0.72;
       const posAttr = trailGeo.attributes.position;
-      for (let i = 0; i <= TRAIL_SEGMENTS; i++) {
-        const u = i / TRAIL_SEGMENTS;
-        const sampleT = Math.max(0, t - u * trailSpan);
-        const sampleNextT = Math.max(0, sampleT - 0.02);
-        getStarPositionAt(sampleT, tmpP0);
-        getStarPositionAt(sampleNextT, tmpP1);
-        tmpDir.subVectors(tmpP0, tmpP1);
-        if (tmpDir.lengthSq() < 1e-6) tmpDir.set(1, 0, 0);
-        tmpDir.normalize();
-        tmpToCam.subVectors(camera.position, tmpP0);
-        if (tmpToCam.lengthSq() < 1e-6) tmpToCam.set(0, 0, 1);
-        tmpToCam.normalize();
-        tmpSide.crossVectors(tmpDir, tmpToCam);
-        if (tmpSide.lengthSq() < 1e-6) tmpSide.set(0, 1, 0);
-        tmpSide.normalize();
+      for (let i = 0; i <= TRAIL_SEGS; i++) {
+        const u = i / TRAIL_SEGS;
+        const st = Math.max(2.0, t - u * span);
+        const stPrev = Math.max(2.0, st - 0.02);
+        getStarPositionAt(st, vP0);
+        getStarPositionAt(stPrev, vP1);
+        vDir.subVectors(vP0, vP1);
+        if (vDir.lengthSq() < 1e-6) vDir.set(1, 0, 0);
+        vDir.normalize();
+        vCam.subVectors(camera.position, vP0);
+        if (vCam.lengthSq() < 1e-6) vCam.set(0, 0, 1);
+        vCam.normalize();
+        vSide.crossVectors(vDir, vCam);
+        if (vSide.lengthSq() < 1e-6) vSide.set(0, 1, 0);
+        vSide.normalize();
 
-        const width = (1.0 - u) * (t < 2.0 ? 0.22 : 0.14);
+        const w = (1.0 - u) * (t < 4.0 ? 0.11 : 0.07);
         const idx = i * 2;
-        posAttr.setXYZ(idx, tmpP0.x + tmpSide.x * width, tmpP0.y + tmpSide.y * width, tmpP0.z + tmpSide.z * width);
-        posAttr.setXYZ(idx + 1, tmpP0.x - tmpSide.x * width, tmpP0.y - tmpSide.y * width, tmpP0.z - tmpSide.z * width);
+        posAttr.setXYZ(idx, vP0.x + vSide.x * w, vP0.y + vSide.y * w, vP0.z + vSide.z * w);
+        posAttr.setXYZ(idx + 1, vP0.x - vSide.x * w, vP0.y - vSide.y * w, vP0.z - vSide.z * w);
       }
       posAttr.needsUpdate = true;
 
-      const dPos = cometDustGeo.attributes.position;
-      const dAlpha = cometDustGeo.attributes.aAlpha;
-      for (let i = 0; i < COMET_DUST; i++) {
-        const lag = cometOffsets[i * 4 + 3];
+      const dp = csGeo.attributes.position;
+      const da = csGeo.attributes.aAlpha;
+      for (let i = 0; i < COMET_SPARKS; i++) {
+        const lag = csOff[i * 4 + 3];
         const st = t - lag;
-        if (st <= 0.0 || st > 5.05) {
-          dAlpha.setX(i, 0);
-          continue;
-        }
-        getStarPositionAt(st, tmpP0);
-        const spread = 0.22 + lag * 1.12;
-        dPos.setXYZ(
+        if (st <= 2.02 || st > 8.05) { da.setX(i, 0); continue; }
+        getStarPositionAt(st, vP0);
+        const spread = 0.16 + lag * 0.92;
+        dp.setXYZ(
           i,
-          tmpP0.x + cometOffsets[i * 4 + 0] * spread,
-          tmpP0.y + cometOffsets[i * 4 + 1] * spread - lag * 0.20,
-          tmpP0.z + cometOffsets[i * 4 + 2] * spread
+          vP0.x + csOff[i * 4 + 0] * spread,
+          vP0.y + csOff[i * 4 + 1] * spread - lag * 0.15,
+          vP0.z + csOff[i * 4 + 2] * spread
         );
-        const a = Math.pow(1.0 - lag / 1.35, 1.5) * trailFade * (0.65 + 0.35 * Math.sin(t * 7.0 + i));
-        dAlpha.setX(i, a);
+        da.setX(i, Math.pow(1.0 - lag / 1.45, 1.6) * vis * (0.55 + 0.45 * Math.sin(t * 6.0 + i)));
       }
-      dPos.needsUpdate = true;
-      dAlpha.needsUpdate = true;
+      dp.needsUpdate = true;
+      da.needsUpdate = true;
     }
 
     // =========================================================================
-    // 7. 16,000 CRISP SILVER-WHITE SHIMMERING TREE PARTICLES (5–8s FILL-IN)
-    //    (Calibrated pinpoint density & additive alpha so tree NEVER whiteouts)
+    // 11. 3 HAIR-FINE EXPANDING LIGHT-RING RIPPLES AT TREE BASE (10s+)
     // =========================================================================
-    const TREE_PARTICLES = 16000;
-    const tpPos = new Float32Array(TREE_PARTICLES * 3);
-    const tpColor = new Float32Array(TREE_PARTICLES * 3);
-    const tpSize = new Float32Array(TREE_PARTICLES);
-    const tpPhase = new Float32Array(TREE_PARTICLES);
-    const tpReveal = new Float32Array(TREE_PARTICLES);
-
-    const REFL_PARTICLES = 4200;
-    const rpPos = new Float32Array(REFL_PARTICLES * 3);
-    const rpColor = new Float32Array(REFL_PARTICLES * 3);
-    const rpSize = new Float32Array(REFL_PARTICLES);
-    const rpPhase = new Float32Array(REFL_PARTICLES);
-    const rpReveal = new Float32Array(REFL_PARTICLES);
-
-    for (let i = 0; i < TREE_PARTICLES; i++) {
-      const h = 1.0 - Math.sqrt(rand());
-      const y = TREE_BASE_Y + h * (TREE_HEIGHT - 0.14);
-
-      // 8 sculpted pine-bough tiers for couture silhouette
-      const tierWave = Math.pow(Math.abs(Math.sin(h * Math.PI * 8.0)), 0.72);
-      const baseR = TREE_MAX_R * Math.pow(Math.max(0.004, 1.0 - h), 0.91) * (0.83 + 0.20 * tierWave);
-
-      const isOuter = rand() < 0.76;
-      const radialFactor = isOuter
-        ? (0.78 + rand() * 0.25)
-        : (0.14 + Math.pow(rand(), 0.78) * 0.64);
-      const r = baseR * radialFactor;
-      const theta = rand() * Math.PI * 2;
-
-      const droop = isOuter ? -0.15 * (1.0 - h) * Math.max(0, radialFactor - 0.82) : 0;
-      const px = Math.cos(theta) * r;
-      const py = y + droop;
-      const pz = Math.sin(theta) * r;
-
-      tpPos[i * 3] = px;
-      tpPos[i * 3 + 1] = py;
-      tpPos[i * 3 + 2] = pz;
-
-      // Cool platinum silver-white + glacier ice-blue + subtle aurora frost tips
-      const cPick = rand();
-      let cr, cg, cb;
-      if (cPick < 0.54) {
-        cr = 0.86; cg = 0.92; cb = 0.99;
-      } else if (cPick < 0.82) {
-        cr = 0.56; cg = 0.78; cb = 0.98;
-      } else if (cPick < 0.92) {
-        cr = 0.44; cg = 0.94; cb = 0.84;
-      } else {
-        cr = 0.72; cg = 0.64; cb = 0.98;
-      }
-      tpColor[i * 3] = cr;
-      tpColor[i * 3 + 1] = cg;
-      tpColor[i * 3 + 2] = cb;
-
-      // Fine crystalline pinpoints with occasional brighter diamond dust
-      tpSize[i] = isOuter ? (0.65 + Math.pow(rand(), 2.8) * 2.0) : (0.55 + rand() * 0.95);
-      tpPhase[i] = rand() * Math.PI * 2;
-
-      const spiralPhase = Math.abs(Math.sin(h * SPIRAL_TURNS * Math.PI - theta * 0.5));
-      tpReveal[i] = 5.0 + h * 1.72 + spiralPhase * 0.66 + rand() * 0.36;
-
-      if (i < REFL_PARTICLES) {
-        rpPos[i * 3] = px;
-        rpPos[i * 3 + 1] = py;
-        rpPos[i * 3 + 2] = pz;
-        rpColor[i * 3] = cr;
-        rpColor[i * 3 + 1] = cg;
-        rpColor[i * 3 + 2] = cb;
-        rpSize[i] = tpSize[i] * 1.35;
-        rpPhase[i] = tpPhase[i];
-        rpReveal[i] = tpReveal[i];
-      }
-    }
-
-    function createTreeParticleSystem(pos, col, size, phase, reveal, isReflection) {
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
-      geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
-      geo.setAttribute('aPhase', new THREE.BufferAttribute(phase, 1));
-      geo.setAttribute('aReveal', new THREE.BufferAttribute(reveal, 1));
-
+    const baseRipples = [];
+    const rippleGeo = new THREE.PlaneGeometry(24, 24);
+    for (let i = 0; i < 3; i++) {
       const mat = new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
         uniforms: {
-          uTime: { value: 0 },
-          uPixelRatio: { value: dpr },
-          uAlphaScale: { value: isReflection ? 0.14 : 0.38 },
-          uSizeScale: { value: isReflection ? 62.0 : 52.0 },
-        },
-        vertexShader: `
-          attribute vec3 aColor;
-          attribute float aSize;
-          attribute float aPhase;
-          attribute float aReveal;
-          uniform float uTime;
-          uniform float uPixelRatio;
-          uniform float uSizeScale;
-          varying vec3 vColor;
-          varying float vAlpha;
-          varying float vFlash;
-          void main() {
-            float appear = smoothstep(aReveal, aReveal + 0.55, uTime);
-            float flash = exp(-pow((uTime - (aReveal + 0.20)) * 4.5, 2.0)) * step(aReveal, uTime);
-
-            vec3 pos = position;
-            pos.y += sin(uTime * 1.3 + aPhase) * 0.018;
-
-            float twinkle = 0.32 + 0.68 * sin(uTime * (2.0 + mod(aPhase, 2.8)) + aPhase * 7.0);
-            float glint = pow(max(0.0, sin(uTime * (1.4 + mod(aPhase, 2.1)) + aPhase * 13.0)), 18.0);
-
-            vColor = aColor + vec3(0.32, 0.38, 0.48) * (flash * 0.8 + glint * 1.1);
-            vAlpha = appear * (0.28 + 0.56 * twinkle + glint * 0.85);
-            vFlash = flash + glint;
-
-            vec4 mv = modelViewMatrix * vec4(pos, 1.0);
-            gl_Position = projectionMatrix * mv;
-            float popScale = appear * (1.0 + flash * 0.65 + glint * 0.55);
-            gl_PointSize = aSize * popScale * uPixelRatio * (uSizeScale / max(-mv.z, 1.0));
-          }
-        `,
-        fragmentShader: `
-          uniform float uAlphaScale;
-          varying vec3 vColor;
-          varying float vAlpha;
-          varying float vFlash;
-          void main() {
-            if (vAlpha <= 0.004) discard;
-            vec2 p = gl_PointCoord - 0.5;
-            float d = length(p);
-            if (d > 0.5) discard;
-            float core = exp(-d * d * 42.0);
-            float halo = smoothstep(0.5, 0.0, d) * 0.16;
-            float sparkle = (exp(-abs(p.x) * 32.0) * exp(-abs(p.y) * 10.0) + exp(-abs(p.y) * 32.0) * exp(-abs(p.x) * 10.0)) * 0.24 * vFlash;
-            float energy = core + halo + sparkle;
-            gl_FragColor = vec4(vColor * energy * 0.54, clamp(energy * vAlpha * uAlphaScale, 0.0, 1.0));
-          }
-        `,
-      });
-      const pts = new THREE.Points(geo, mat);
-      pts.renderOrder = isReflection ? 0 : 1;
-      return { pts, mat };
-    }
-
-    const treeParticles = createTreeParticleSystem(tpPos, tpColor, tpSize, tpPhase, tpReveal, false);
-    const reflParticles = createTreeParticleSystem(rpPos, rpColor, rpSize, rpPhase, rpReveal, true);
-    treeGroup.add(treeParticles.pts);
-    reflectionGroup.add(reflParticles.pts);
-
-    // =========================================================================
-    // 8. JEWEL-LIKE RED & GOLD BAUBLES + CRYSTALLINE SNOWFLAKES (8–10s)
-    // =========================================================================
-    const BAUBLE_COUNT = 124;
-    const baubleGeo = new THREE.SphereGeometry(0.145, 18, 16);
-    const redBaubleMat = new THREE.MeshStandardMaterial({
-      color: 0xff1638,
-      emissive: 0xe60c30,
-      emissiveIntensity: 1.75,
-      metalness: 0.45,
-      roughness: 0.16,
-    });
-    const goldBaubleMat = new THREE.MeshStandardMaterial({
-      color: 0xffc942,
-      emissive: 0xef9a0e,
-      emissiveIntensity: 1.60,
-      metalness: 0.65,
-      roughness: 0.15,
-    });
-
-    const redBaubles = [];
-    const goldBaubles = [];
-    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-
-    for (let i = 0; i < BAUBLE_COUNT; i++) {
-      const h = 0.05 + (i / BAUBLE_COUNT) * 0.87;
-      const y = TREE_BASE_Y + h * (TREE_HEIGHT - 0.32);
-      const tierWave = Math.pow(Math.abs(Math.sin(h * Math.PI * 8.0)), 0.72);
-      // Seated cleanly on the outer bough surface so jewels shine vividly
-      const r = TREE_MAX_R * Math.pow(Math.max(0.02, 1.0 - h), 0.91) * (0.93 + 0.17 * tierWave);
-      const theta = i * goldenAngle * 2.1 + rand() * 0.22;
-      const item = {
-        pos: new THREE.Vector3(Math.cos(theta) * r, y, Math.sin(theta) * r),
-        scale: 0.82 + rand() * 0.52,
-        reveal: 8.0 + h * 1.48 + rand() * 0.22,
-        phase: rand() * Math.PI * 2,
-      };
-      if (i % 2 === 0) redBaubles.push(item);
-      else goldBaubles.push(item);
-    }
-
-    const redInst = new THREE.InstancedMesh(baubleGeo, redBaubleMat, redBaubles.length);
-    const goldInst = new THREE.InstancedMesh(baubleGeo, goldBaubleMat, goldBaubles.length);
-    redInst.renderOrder = 3;
-    goldInst.renderOrder = 3;
-    treeGroup.add(redInst, goldInst);
-
-    const reflRedMat = new THREE.MeshBasicMaterial({ color: 0xa0102a, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false });
-    const reflGoldMat = new THREE.MeshBasicMaterial({ color: 0xa06a14, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false });
-    const reflRedInst = new THREE.InstancedMesh(baubleGeo, reflRedMat, redBaubles.length);
-    const reflGoldInst = new THREE.InstancedMesh(baubleGeo, reflGoldMat, goldBaubles.length);
-    reflRedInst.renderOrder = 0;
-    reflGoldInst.renderOrder = 0;
-    reflectionGroup.add(reflRedInst, reflGoldInst);
-
-    const dummy = new THREE.Object3D();
-    function updateBaubleGroup(items, inst, reflInst, t) {
-      for (let i = 0; i < items.length; i++) {
-        const b = items[i];
-        const raw = clamp01((t - b.reveal) / 0.42);
-        const s = raw <= 0 ? 0.0001 : b.scale * easeOutBack(raw) * (0.94 + 0.06 * Math.sin(t * 2.8 + b.phase));
-        dummy.position.copy(b.pos);
-        dummy.scale.setScalar(s);
-        dummy.updateMatrix();
-        inst.setMatrixAt(i, dummy.matrix);
-        dummy.scale.setScalar(s * 1.18);
-        dummy.updateMatrix();
-        reflInst.setMatrixAt(i, dummy.matrix);
-      }
-      inst.instanceMatrix.needsUpdate = true;
-      reflInst.instanceMatrix.needsUpdate = true;
-    }
-
-    // Crisp 6-pointed Crystalline Snowflake Decorations mounted on outer boughs
-    function createSnowflakeTexture() {
-      const size = 128;
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      ctx.translate(size / 2, size / 2);
-
-      const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, size * 0.44);
-      grad.addColorStop(0, 'rgba(255,255,255,0.95)');
-      grad.addColorStop(0.24, 'rgba(205,238,255,0.52)');
-      grad.addColorStop(0.58, 'rgba(130,204,255,0.12)');
-      grad.addColorStop(1, 'rgba(120,190,255,0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(0, 0, size * 0.44, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = 'rgba(246,252,255,0.98)';
-      ctx.lineCap = 'round';
-      for (let i = 0; i < 6; i++) {
-        ctx.save();
-        ctx.rotate((i * Math.PI) / 3);
-        ctx.lineWidth = 3.6;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, -46);
-        ctx.stroke();
-
-        ctx.lineWidth = 2.4;
-        for (const [yPos, len] of [[-18, 13], [-32, 11]]) {
-          ctx.beginPath();
-          ctx.moveTo(0, yPos);
-          ctx.lineTo(-len * 0.72, yPos - len * 0.72);
-          ctx.moveTo(0, yPos);
-          ctx.lineTo(len * 0.72, yPos - len * 0.72);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.needsUpdate = true;
-      return tex;
-    }
-
-    const snowflakeOrnamentTex = createSnowflakeTexture();
-    const SNOW_ORN_COUNT = 88;
-    const soPos = new Float32Array(SNOW_ORN_COUNT * 3);
-    const soSize = new Float32Array(SNOW_ORN_COUNT);
-    const soReveal = new Float32Array(SNOW_ORN_COUNT);
-    const soPhase = new Float32Array(SNOW_ORN_COUNT);
-
-    for (let i = 0; i < SNOW_ORN_COUNT; i++) {
-      const h = 0.08 + (i / SNOW_ORN_COUNT) * 0.85;
-      const y = TREE_BASE_Y + h * (TREE_HEIGHT - 0.3);
-      const tierWave = Math.pow(Math.abs(Math.sin(h * Math.PI * 8.0)), 0.72);
-      const r = TREE_MAX_R * Math.pow(Math.max(0.02, 1.0 - h), 0.91) * (0.98 + 0.16 * tierWave);
-      const theta = i * goldenAngle * 3.0 + 1.1 + rand() * 0.35;
-      soPos[i * 3] = Math.cos(theta) * r;
-      soPos[i * 3 + 1] = y;
-      soPos[i * 3 + 2] = Math.sin(theta) * r;
-      soSize[i] = 2.8 + rand() * 2.1;
-      soReveal[i] = 8.25 + h * 1.48 + rand() * 0.22;
-      soPhase[i] = rand() * Math.PI * 2;
-    }
-
-    const snowOrnGeo = new THREE.BufferGeometry();
-    snowOrnGeo.setAttribute('position', new THREE.BufferAttribute(soPos, 3));
-    snowOrnGeo.setAttribute('aSize', new THREE.BufferAttribute(soSize, 1));
-    snowOrnGeo.setAttribute('aReveal', new THREE.BufferAttribute(soReveal, 1));
-    snowOrnGeo.setAttribute('aPhase', new THREE.BufferAttribute(soPhase, 1));
-
-    const snowOrnMat = new THREE.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      uniforms: {
-        uTime: { value: 0 },
-        uPixelRatio: { value: dpr },
-        uMap: { value: snowflakeOrnamentTex },
-      },
-      vertexShader: `
-        attribute float aSize;
-        attribute float aReveal;
-        attribute float aPhase;
-        uniform float uTime;
-        uniform float uPixelRatio;
-        varying float vAlpha;
-        varying float vAngle;
-        void main() {
-          float appear = smoothstep(aReveal, aReveal + 0.45, uTime);
-          float twinkle = 0.65 + 0.35 * sin(uTime * 2.4 + aPhase * 4.0);
-          vAlpha = appear * twinkle;
-          vAngle = uTime * 0.32 * (mod(aPhase, 2.0) > 1.0 ? 1.0 : -1.0) + aPhase;
-          vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          gl_Position = projectionMatrix * mv;
-          gl_PointSize = aSize * appear * uPixelRatio * (128.0 / max(-mv.z, 1.0));
-        }
-      `,
-      fragmentShader: `
-        uniform sampler2D uMap;
-        varying float vAlpha;
-        varying float vAngle;
-        void main() {
-          if (vAlpha <= 0.005) discard;
-          vec2 uv = gl_PointCoord - 0.5;
-          float c = cos(vAngle), s = sin(vAngle);
-          vec2 rotUv = vec2(uv.x * c - uv.y * s, uv.x * s + uv.y * c) + 0.5;
-          vec4 tex = texture2D(uMap, rotUv);
-          gl_FragColor = vec4(tex.rgb * 1.05, tex.a * vAlpha * 0.92);
-        }
-      `,
-    });
-    const snowOrnPts = new THREE.Points(snowOrnGeo, snowOrnMat);
-    snowOrnPts.renderOrder = 4;
-    treeGroup.add(snowOrnPts);
-
-    // =========================================================================
-    // 9. EXPANDING LUMINOUS RING RIPPLES AT TREE BASE (10s+)
-    // =========================================================================
-    const RIPPLE_COUNT = 4;
-    const ripples = [];
-    const rippleGeo = new THREE.PlaneGeometry(22, 22);
-    for (let i = 0; i < RIPPLE_COUNT; i++) {
-      const mat = new THREE.ShaderMaterial({
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        uniforms: {
-          uRadius: { value: 0.0 },
-          uOpacity: { value: 0.0 },
-          uTint: { value: new THREE.Color(i % 2 === 0 ? 0xb8e0ff : 0x76f0dc) },
+          uR: { value: 0 },
+          uAlpha: { value: 0 },
+          uTint: { value: new THREE.Color(i === 1 ? 0x9FC9FF : 0xE8EEF5) },
         },
         vertexShader: `
           varying vec2 vUv;
@@ -1586,252 +1798,260 @@
           }
         `,
         fragmentShader: `
-          uniform float uRadius;
-          uniform float uOpacity;
+          uniform float uR;
+          uniform float uAlpha;
           uniform vec3 uTint;
           varying vec2 vUv;
           void main() {
-            if (uOpacity <= 0.004) discard;
+            if (uAlpha <= 0.004) discard;
             float r = length(vUv - 0.5) * 2.0;
-            float d = abs(r - uRadius);
-            float ring = exp(-d * d * 4800.0) * 1.05;
-            float aura = exp(-d * d * 280.0) * 0.30;
-            float innerTrail = smoothstep(uRadius - 0.12, uRadius, r) * step(r, uRadius) * 0.12;
-            float intensity = (ring + aura + innerTrail) * uOpacity;
-            vec3 col = mix(uTint, vec3(0.95, 0.98, 1.0), clamp(ring, 0.0, 1.0));
-            gl_FragColor = vec4(col * intensity, clamp(intensity, 0.0, 1.0));
+            float d = abs(r - uR);
+            // Ultra-fine luminous hairline ring
+            float line = exp(-d * d * 11500.0) * 0.95;
+            float mist = exp(-d * d * 680.0) * 0.16;
+            float intensity = (line + mist) * uAlpha;
+            gl_FragColor = vec4(uTint * intensity, clamp(intensity, 0.0, 1.0));
           }
         `,
       });
       const mesh = new THREE.Mesh(rippleGeo, mat);
       mesh.rotation.x = -Math.PI / 2;
-      mesh.position.y = 0.045 + i * 0.004;
+      mesh.position.y = 0.038 + i * 0.003;
       mesh.renderOrder = 3;
       scene.add(mesh);
-      ripples.push({ mesh, mat, index: i });
+      baseRipples.push({ mat, idx: i });
     }
 
-    function updateRipples(t) {
-      for (const rp of ripples) {
-        const start = 10.0 + rp.index * 0.72;
-        if (t < start) {
-          rp.mat.uniforms.uOpacity.value = 0;
-          continue;
-        }
-        const cycleDur = 4.6;
-        const localT = (t - start) % cycleDur;
-        const cycleIdx = Math.floor((t - start) / cycleDur);
-        const p = localT / cycleDur;
-        rp.mat.uniforms.uRadius.value = 0.05 + easeOutCubic(p) * 0.80;
-        const fadeIn = smoothstep(0.0, 0.08, p);
-        const fadeOut = Math.pow(1.0 - p, 1.8);
-        const strength = cycleIdx === 0 ? 0.96 : 0.54;
-        rp.mat.uniforms.uOpacity.value = fadeIn * fadeOut * strength;
+    function updateBaseRipples(t) {
+      for (const rp of baseRipples) {
+        const start = 10.25 + rp.idx * 0.95;
+        if (t < start) { rp.mat.uniforms.uAlpha.value = 0; continue; }
+        const dur = 5.4;
+        const local = (t - start) % dur;
+        const cyc = Math.floor((t - start) / dur);
+        const p = local / dur;
+        rp.mat.uniforms.uR.value = 0.08 + easeOutCubic(p) * 0.72;
+        const fin = smoothstep(0.0, 0.10, p);
+        const fout = Math.pow(1.0 - p, 1.9);
+        rp.mat.uniforms.uAlpha.value = fin * fout * (cyc === 0 ? 0.82 : 0.48);
       }
     }
 
     // =========================================================================
-    // 10. FINE SLOWLY DRIFTING SNOWFLAKES
+    // 12. 3-LAYER SNOW SYSTEM (FAR CRISP / MID FINE / FOREGROUND BOKEH DEFOCUS)
     // =========================================================================
-    const SNOW_COUNT = 1800;
-    const snowPos = new Float32Array(SNOW_COUNT * 3);
-    const snowVel = new Float32Array(SNOW_COUNT * 3);
-    const snowSize = new Float32Array(SNOW_COUNT);
-    for (let i = 0; i < SNOW_COUNT; i++) {
-      snowPos[i * 3] = (rand() - 0.5) * 52;
-      snowPos[i * 3 + 1] = rand() * 25;
-      snowPos[i * 3 + 2] = (rand() - 0.5) * 40;
-      snowVel[i * 3] = 0.40 + rand() * 0.65;
-      snowVel[i * 3 + 1] = 0.25 + rand() * 0.52;
-      snowVel[i * 3 + 2] = rand() * Math.PI * 2;
-      snowSize[i] = 0.50 + Math.pow(rand(), 1.9) * 1.65;
+    function createSnowLayer({ count, zMin, zMax, speedMin, speedMax, sizeMin, sizeMax, alphaScale, softness }) {
+      const pos = new Float32Array(count * 3);
+      const vel = new Float32Array(count * 3);
+      const sz = new Float32Array(count);
+      for (let i = 0; i < count; i++) {
+        pos[i * 3] = (rand() - 0.5) * 46;
+        pos[i * 3 + 1] = rand() * 24;
+        pos[i * 3 + 2] = zMin + rand() * (zMax - zMin);
+        vel[i * 3] = speedMin + rand() * (speedMax - speedMin);
+        vel[i * 3 + 1] = 0.22 + rand() * 0.45;
+        vel[i * 3 + 2] = rand() * Math.PI * 2;
+        sz[i] = sizeMin + Math.pow(rand(), 1.6) * (sizeMax - sizeMin);
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('aVel', new THREE.BufferAttribute(vel, 3));
+      geo.setAttribute('aSize', new THREE.BufferAttribute(sz, 1));
+      const mat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: { uTime: { value: 0 }, uPixelRatio: { value: dpr } },
+        vertexShader: `
+          attribute vec3 aVel;
+          attribute float aSize;
+          uniform float uTime;
+          uniform float uPixelRatio;
+          varying float vAlpha;
+          void main() {
+            vec3 p = position;
+            p.y = mod(p.y - uTime * aVel.x, 24.0);
+            p.x += sin(uTime * 0.45 + aVel.z + p.y * 0.14) * aVel.y;
+            p.z += cos(uTime * 0.35 + aVel.z * 1.2) * aVel.y * 0.5;
+            float fade = smoothstep(0.0, 1.4, p.y) * smoothstep(24.0, 21.0, p.y);
+            vAlpha = fade * (0.65 + 0.35 * sin(uTime * 1.2 + aVel.z * 2.0));
+            vec4 mv = modelViewMatrix * vec4(p, 1.0);
+            gl_Position = projectionMatrix * mv;
+            gl_PointSize = aSize * uPixelRatio * (88.0 / max(-mv.z, 1.0));
+          }
+        `,
+        fragmentShader: `
+          varying float vAlpha;
+          void main() {
+            float d = length(gl_PointCoord - 0.5);
+            if (d > 0.5) discard;
+            float disc = smoothstep(0.5, ${softness.toFixed(2)}, d);
+            gl_FragColor = vec4(vec3(0.84, 0.90, 0.98) * disc * ${alphaScale.toFixed(3)}, disc * vAlpha * ${(alphaScale * 1.4).toFixed(3)});
+          }
+        `,
+      });
+      const pts = new THREE.Points(geo, mat);
+      scene.add(pts);
+      return mat;
     }
-    const snowGeo = new THREE.BufferGeometry();
-    snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
-    snowGeo.setAttribute('aVel', new THREE.BufferAttribute(snowVel, 3));
-    snowGeo.setAttribute('aSize', new THREE.BufferAttribute(snowSize, 1));
 
-    const snowMat = new THREE.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      uniforms: { uTime: { value: 0 }, uPixelRatio: { value: dpr } },
-      vertexShader: `
-        attribute vec3 aVel;
-        attribute float aSize;
-        uniform float uTime;
-        uniform float uPixelRatio;
-        varying float vAlpha;
-        void main() {
-          vec3 p = position;
-          p.y = mod(p.y - uTime * aVel.x, 25.0);
-          p.x += sin(uTime * 0.55 + aVel.z + p.y * 0.15) * aVel.y;
-          p.z += cos(uTime * 0.42 + aVel.z * 1.3) * aVel.y * 0.65;
-
-          float heightFade = smoothstep(0.0, 1.2, p.y) * smoothstep(25.0, 22.0, p.y);
-          vAlpha = heightFade * (0.42 + 0.34 * sin(uTime * 1.8 + aVel.z * 3.0));
-          vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          gl_Position = projectionMatrix * mv;
-          gl_PointSize = aSize * uPixelRatio * (96.0 / max(-mv.z, 1.0));
-        }
-      `,
-      fragmentShader: `
-        varying float vAlpha;
-        void main() {
-          float d = length(gl_PointCoord - 0.5);
-          if (d > 0.5) discard;
-          float g = smoothstep(0.5, 0.06, d);
-          gl_FragColor = vec4(vec3(0.86, 0.94, 1.0) * g * 0.85, g * vAlpha * 0.68);
-        }
-      `,
-    });
-    scene.add(new THREE.Points(snowGeo, snowMat));
+    const snowMats = [
+      // Far layer: tiny crisp specs, slow drift
+      createSnowLayer({ count: isMobile ? 450 : 850, zMin: -28, zMax: -7, speedMin: 0.24, speedMax: 0.44, sizeMin: 0.45, sizeMax: 0.95, alphaScale: 0.28, softness: 0.08 }),
+      // Mid layer: delicate snowflakes around tree
+      createSnowLayer({ count: isMobile ? 350 : 650, zMin: -7, zMax: 9, speedMin: 0.42, speedMax: 0.72, sizeMin: 0.75, sizeMax: 1.55, alphaScale: 0.36, softness: 0.14 }),
+      // Foreground bokeh layer: larger soft defocused flakes drifting gently across lens
+      createSnowLayer({ count: isMobile ? 65 : 140, zMin: 10, zMax: 18, speedMin: 0.65, speedMax: 1.05, sizeMin: 2.2, sizeMax: 4.8, alphaScale: 0.16, softness: 0.30 }),
+    ];
 
     // =========================================================================
-    // 11. INTERACTION (SUBTLE DRAG PARALLAX + REPLAY)
+    // 13. GENTLE POINTER DRAG PARALLAX
     // =========================================================================
     let isDragging = false;
-    let lastPtrX = 0;
-    let lastPtrY = 0;
-    let targetYaw = 0;
-    let targetPitch = 0;
-    let currentYaw = 0;
-    let currentPitch = 0;
+    let lastX = 0, lastY = 0;
+    let dragYaw = 0, dragPitch = 0;
+    let curDragYaw = 0, curDragPitch = 0;
 
     renderer.domElement.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      lastPtrX = e.clientX;
-      lastPtrY = e.clientY;
+      isDragging = true; lastX = e.clientX; lastY = e.clientY;
     });
     window.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
-      const dx = e.clientX - lastPtrX;
-      const dy = e.clientY - lastPtrY;
-      lastPtrX = e.clientX;
-      lastPtrY = e.clientY;
-      targetYaw = THREE.MathUtils.clamp(targetYaw + dx * 0.0042, -1.15, 1.15);
-      targetPitch = THREE.MathUtils.clamp(targetPitch + dy * 0.0024, -0.18, 0.32);
+      dragYaw = THREE.MathUtils.clamp(dragYaw + (e.clientX - lastX) * 0.0036, -0.85, 0.85);
+      dragPitch = THREE.MathUtils.clamp(dragPitch + (e.clientY - lastY) * 0.0020, -0.16, 0.26);
+      lastX = e.clientX; lastY = e.clientY;
     });
     window.addEventListener('pointerup', () => { isDragging = false; });
     window.addEventListener('pointercancel', () => { isDragging = false; });
 
     // =========================================================================
-    // 12. MASTER TIMELINE UPDATE & RENDER LOOP
+    // 14. MASTER 16-SECOND TIMELINE & RENDER LOOP
     // =========================================================================
     let startTime = performance.now();
     let pinnedTime = null;
-    let replayVisible = false;
+    let replayShown = false;
 
     function applyTimeline(t) {
-      skyMat.uniforms.uTime.value = t;
-      starMat.uniforms.uTime.value = t;
-      snowMat.uniforms.uTime.value = t;
-      lakeMat.uniforms.uTime.value = t;
-      farMountains.mat.uniforms.uTime.value = t;
-      nearMountains.mat.uniforms.uTime.value = t;
+      // 0–2s: Fade from pure black into starry night & vertical aurora
+      const blackFade = 1.0 - easeInOutSine(clamp01(t / 2.0));
+      blackVeil.style.opacity = blackFade.toFixed(4);
+      blackVeil.style.display = blackFade > 0.002 ? 'block' : 'none';
 
-      for (const a of auroraUniformsList) {
-        a.uniforms.uTime.value = t * (a.speed / 0.24);
+      // Environment updates
+      skyMat.uniforms.uTime.value = t;
+      sMat.uniforms.uTime.value = t;
+      lakeMat.uniforms.uTime.value = t;
+      filmVignettePass.uniforms.uTime.value = t;
+      for (const u of auroraUniforms) u.uTime.value = t;
+      for (const m of snowMats) m.uniforms.uTime.value = t;
+
+      // 4–8s: 3 ultra-fine spiral light ribbons draw upward behind the star
+      const spiralU = t <= 4.0 ? 0.0 : easeInOutCubic((t - 4.0) / 4.0);
+      for (const r of ribbonMats) {
+        const localU = clamp01((spiralU - r.delay) / (1.0 - r.delay));
+        r.mat.uniforms.uTime.value = t;
+        r.mat.uniforms.uProgress.value = localU;
+        r.mesh.visible = localU > 0.002;
       }
 
-      // Spiral light ribbons (2–5s trace, gently soften slightly after 6.5s so particles & jewels shine cleanly)
-      const spiralU = t <= 2.0 ? 0.0 : easeInOutCubic((t - 2.0) / 3.0);
-      const spiralSoften = 1.0 - 0.32 * smoothstep(6.2, 9.2, t);
-      primarySpiralMat.uniforms.uProgress.value = spiralU;
-      primarySpiralMat.uniforms.uFade.value = spiralSoften;
-      secondarySpiralMat.uniforms.uProgress.value = clamp01((spiralU - 0.03) / 0.97);
-      secondarySpiralMat.uniforms.uFade.value = spiralSoften;
-      reflPrimarySpiralMat.uniforms.uProgress.value = spiralU;
-      reflPrimarySpiralMat.uniforms.uFade.value = spiralSoften;
-      primarySpiralMesh.visible = spiralU > 0.001;
-      secondarySpiralMesh.visible = spiralU > 0.03;
-      reflPrimarySpiralMesh.visible = spiralU > 0.001;
-
-      // Tree continuous slow rotation after spiral completes at 5s
-      const rotSpeed = 0.175;
+      // Tree serene rotation (~40 seconds per revolution = 2*PI/40 rad/s)
+      const rotSpeed = (Math.PI * 2) / 40.0;
       let treeRotY = 0;
-      if (t > 5.0) {
-        const dtRot = t - 5.0;
-        treeRotY = rotSpeed * (dtRot - 1.25 * (1.0 - Math.exp(-dtRot / 1.25)));
+      if (t > 8.0) {
+        const dtR = t - 8.0;
+        treeRotY = rotSpeed * (dtR - 1.6 * (1.0 - Math.exp(-dtR / 1.6)));
       }
       treeGroup.rotation.y = treeRotY;
       reflectionGroup.rotation.y = treeRotY;
 
-      // Flying 5-pointed star & comet trail (0–5s flight, 10s+ apex flare)
+      // 2–8s flying silver star -> 10–12s apex starburst bloom
       const starPosNow = getStarPositionAt(t);
-      topStarMesh.position.copy(starPosNow);
-      if (t <= 5.0) {
-        topStarMesh.rotation.set(0.18 * Math.sin(t * 3.0), t * 2.8, 0.25 * Math.cos(t * 2.6));
+      const starVisible = t >= 2.0;
+      starCoreMesh.visible = starVisible;
+      starBurstMesh.visible = starVisible;
+      starCoreMesh.position.copy(starPosNow);
+      starCoreMesh.rotation.set(0, t * 0.85, 0);
+      starBurstMesh.position.copy(starPosNow);
+
+      const starEnter = smoothstep(2.0, 2.35, t);
+      const burstOpen = easeOutCubic(clamp01((t - 10.0) / 1.8));
+      starCoreMesh.scale.setScalar(0.65 + 0.35 * burstOpen);
+      starBurstMat.uniforms.uTime.value = t;
+      starBurstMat.uniforms.uIntensity.value = starEnter * (0.48 + 0.56 * burstOpen);
+      starBurstMat.uniforms.uBurst.value = burstOpen;
+      starBurstMesh.scale.setScalar(0.55 + 0.55 * burstOpen);
+      reflStarMat.uniforms.uAlpha.value = smoothstep(7.5, 11.4, t);
+
+      updateComet(t);
+
+      // 10–12s apex expanding light-wave pulse
+      if (t >= 10.0 && t <= 12.6) {
+        const wp = (t - 10.0) / 2.6;
+        apexWaveMesh.visible = true;
+        apexWaveMat.uniforms.uR.value = 0.04 + easeOutCubic(wp) * 0.90;
+        apexWaveMat.uniforms.uAlpha.value = smoothstep(0.0, 0.1, wp) * Math.pow(1.0 - wp, 2.0) * 0.72;
       } else {
-        topStarMesh.rotation.set(0, treeRotY * 1.15, 0);
-      }
-      topStarMesh.scale.setScalar(0.72 + 0.32 * smoothstep(9.6, 10.6, t));
-      starMeshMat.emissiveIntensity = 1.45 + 0.95 * smoothstep(9.7, 10.8, t);
-
-      updateCometTrail(t);
-
-      // Cross-shaped star-flare halo
-      starFlareMesh.position.copy(starPosNow);
-      const flightFlare = 0.22 * smoothstep(0.0, 0.4, t);
-      const finaleFlare = smoothstep(9.85, 11.1, t);
-      flareMat.uniforms.uTime.value = t;
-      flareMat.uniforms.uIntensity.value = flightFlare + finaleFlare * 1.12;
-      starFlareMesh.scale.setScalar(0.50 + finaleFlare * 0.72);
-      reflStarSpriteMat.uniforms.uIntensity.value = smoothstep(4.5, 10.6, t);
-
-      // Tree particles (5–8s fill-in + continuous shimmer)
-      treeParticles.mat.uniforms.uTime.value = t;
-      reflParticles.mat.uniforms.uTime.value = t;
-
-      // Red & gold baubles + crystalline snowflakes (8–10s sequential ignite)
-      updateBaubleGroup(redBaubles, redInst, reflRedInst, t);
-      updateBaubleGroup(goldBaubles, goldInst, reflGoldInst, t);
-      snowOrnMat.uniforms.uTime.value = t;
-
-      // Lake light pool & warm ornament glow
-      const lakeGlow = smoothstep(2.2, 5.2, t) * 0.32 + smoothstep(5.0, 8.2, t) * 0.42 + smoothstep(9.8, 11.2, t) * 0.24;
-      lakeMat.uniforms.uTreeGlow.value = lakeGlow;
-      warmBounce.intensity = smoothstep(8.0, 10.2, t) * 4.5;
-      topLight.intensity = 9 + smoothstep(4.6, 10.8, t) * 14;
-
-      // Base light-ring ripples (10s+)
-      updateRipples(t);
-
-      // Typography fade-in: "Merry Christmas" (10.3s) & "TO NANA" (11.1s)
-      const titleFade = smoothstep(10.3, 12.6, t);
-      greetingEl.style.opacity = titleFade.toFixed(4);
-      greetingEl.style.transform = `translate(-50%, ${((1.0 - easeOutCubic(titleFade)) * 16).toFixed(2)}px)`;
-
-      const dedFade = smoothstep(11.1, 13.4, t);
-      dedicationEl.style.opacity = dedFade.toFixed(4);
-      dedicationEl.style.transform = `translateY(${((1.0 - easeOutCubic(dedFade)) * 10).toFixed(2)}px)`;
-
-      const shouldShowReplay = t >= 13.2;
-      if (shouldShowReplay !== replayVisible) {
-        replayVisible = shouldShowReplay;
-        replayBtn.classList.toggle('visible', replayVisible);
+        apexWaveMesh.visible = false;
       }
 
-      // Subtle cinematic camera breathing + gentle drag parallax
+      // 4–8s stardust convergence + continuous shimmer
+      treeDust.mat.uniforms.uTime.value = t;
+      reflDust.mat.uniforms.uTime.value = t;
+
+      // 8–10s restrained champagne gold & wine red ornaments + snowflake sequins
+      updateOrnaments(goldOrns, goldInst, t);
+      updateOrnaments(wineOrns, wineInst, t);
+      ornHaloMat.uniforms.uTime.value = t;
+      reflOrnHaloMat.uniforms.uTime.value = t;
+      sqMat.uniforms.uTime.value = t;
+
+      // Frozen lake radiance pool + 10s+ base hairline ripples
+      lakeMat.uniforms.uTreeGlow.value =
+        smoothstep(4.2, 8.2, t) * 0.55 +
+        smoothstep(8.0, 10.2, t) * 0.25 +
+        smoothstep(10.0, 11.8, t) * 0.20;
+      updateBaseRipples(t);
+
+      // 12–14s typography fade-in from blur to sharp + delicate upward float
+      const titleP = easeOutCubic(clamp01((t - 12.0) / 1.9));
+      greetingEl.style.opacity = titleP.toFixed(4);
+      greetingEl.style.transform = `translate(-50%, ${((1.0 - titleP) * 14).toFixed(2)}px)`;
+      greetingEl.style.filter = `blur(${((1.0 - titleP) * 9.0).toFixed(2)}px)`;
+
+      const subP = easeOutCubic(clamp01((t - 12.65) / 1.75));
+      greetingSubEl.style.opacity = subP.toFixed(4);
+      greetingSubEl.style.transform = `translateY(${((1.0 - subP) * 8).toFixed(2)}px)`;
+      greetingSubEl.style.filter = `blur(${((1.0 - subP) * 7.0).toFixed(2)}px)`;
+
+      const showBtn = t >= 14.2;
+      if (showBtn !== replayShown) {
+        replayShown = showBtn;
+        replayBtn.classList.toggle('visible', replayShown);
+      }
+
+      // Steady low-angle easeInOut camera push-in + gentle orbital glide (zero jitter)
       if (!isDragging) {
-        targetYaw *= 0.985;
-        targetPitch *= 0.985;
+        dragYaw *= 0.985;
+        dragPitch *= 0.985;
       }
-      currentYaw += (targetYaw - currentYaw) * 0.06;
-      currentPitch += (targetPitch - currentPitch) * 0.06;
+      curDragYaw += (dragYaw - curDragYaw) * 0.05;
+      curDragPitch += (dragPitch - curDragPitch) * 0.05;
 
-      const introDolly = (1.0 - easeOutCubic(clamp01(t / 13.5))) * 1.4;
-      const idleDrift = Math.sin(t * 0.22) * 0.06;
-      const totalYaw = currentYaw + idleDrift;
-      const radius = baseCamZ + introDolly;
-      const camY = 5.4 + currentPitch * 6.5 + Math.sin(t * 0.31) * 0.14;
+      const camMove = easeInOutCubic(clamp01(t / 15.0));
+      const radius = THREE.MathUtils.lerp(baseCamRadius + 4.2, baseCamRadius, camMove);
+      const camY = THREE.MathUtils.lerp(3.9, 4.75, camMove) + curDragPitch * 5.0;
+      // Subtle smooth orbital angle across intro + ultra-gentle drift in idle
+      const introArc = THREE.MathUtils.lerp(-0.22, 0.0, camMove);
+      const idleOrbit = Math.sin(Math.max(0, t - 14.0) * 0.14) * 0.10;
+      const yaw = introArc + idleOrbit + curDragYaw;
 
-      camera.position.set(
-        Math.sin(totalYaw) * radius,
-        camY,
-        Math.cos(totalYaw) * radius
-      );
+      camera.position.set(Math.sin(yaw) * radius, camY, Math.cos(yaw) * radius);
       camera.lookAt(lookTarget);
+
+      // Keep BokehPass locked cleanly onto the tree center
+      if (!isMobile && bokehPass.uniforms && bokehPass.uniforms.focus) {
+        bokehPass.uniforms.focus.value = camera.position.distanceTo(lookTarget);
+      }
     }
 
     function animate() {
@@ -1844,31 +2064,33 @@
     replayBtn.addEventListener('click', () => {
       pinnedTime = null;
       startTime = performance.now();
-      targetYaw = 0;
-      targetPitch = 0;
+      dragYaw = 0;
+      dragPitch = 0;
     });
 
     window.addEventListener('resize', () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
       const newDpr = Math.min(window.devicePixelRatio || 1, 2);
-      baseCamZ = computeBaseCameraZ(w / h);
+      baseCamRadius = computeCamRadius(w / h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(newDpr);
       renderer.setSize(w, h);
       composer.setSize(w, h);
       bloomPass.resolution.set(w, h);
-      starMat.uniforms.uPixelRatio.value = newDpr;
-      snowMat.uniforms.uPixelRatio.value = newDpr;
-      cometDustMat.uniforms.uPixelRatio.value = newDpr;
-      treeParticles.mat.uniforms.uPixelRatio.value = newDpr;
-      reflParticles.mat.uniforms.uPixelRatio.value = newDpr;
-      snowOrnMat.uniforms.uPixelRatio.value = newDpr;
+      sMat.uniforms.uPixelRatio.value = newDpr;
+      treeDust.mat.uniforms.uPixelRatio.value = newDpr;
+      reflDust.mat.uniforms.uPixelRatio.value = newDpr;
+      ornHaloMat.uniforms.uPixelRatio.value = newDpr;
+      reflOrnHaloMat.uniforms.uPixelRatio.value = newDpr;
+      sqMat.uniforms.uPixelRatio.value = newDpr;
+      csMat.uniforms.uPixelRatio.value = newDpr;
+      for (const m of snowMats) m.uniforms.uPixelRatio.value = newDpr;
     });
 
-    window.__setTime = (seconds) => {
-      pinnedTime = typeof seconds === 'number' ? seconds : null;
+    window.__setTime = (sec) => {
+      pinnedTime = typeof sec === 'number' ? sec : null;
       if (pinnedTime !== null) {
         applyTimeline(pinnedTime);
         composer.render();
